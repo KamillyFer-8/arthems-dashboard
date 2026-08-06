@@ -17,20 +17,21 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  width: min(330px, 100%);
-  min-height: 230px;
-  margin-bottom: 10px;
+  gap: 2px;
+  width: 100%;
+  max-width: 720px;
+  min-height: 320px;
+  margin-bottom: 6px;
 }
 .brandLockup img:first-child {
-  width: 108px;
-  height: 150px;
+  width: 156px;
+  height: 218px;
   object-fit: contain;
   flex: 0 0 auto;
 }
 .brandLockup img:last-child {
-  width: 280px;
-  height: 120px;
+  width: 320px;
+  height: 132px;
   object-fit: contain;
   object-position: center;
 }
@@ -40,11 +41,12 @@
   font-weight: 800;
 }
 .intro > p {
-  width: min(330px, 100%);
-  margin: 4px 0 22px;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 0 28px;
   text-align: center;
-  font-size: 13px;
-  letter-spacing: 2px;
+  font-size: 15px;
+  letter-spacing: 2.4px;
 }
 .form > p {
   margin-bottom: 2px;
@@ -118,6 +120,17 @@
   }
   .intro {
     padding: 50px 24px;
+  }
+  .brandLockup {
+    min-height: 270px;
+  }
+  .brandLockup img:first-child {
+    width: 132px;
+    height: 184px;
+  }
+  .brandLockup img:last-child {
+    width: min(290px, 88vw);
+    height: 116px;
   }
   .intro h1 {
     font-size: 34px;
