@@ -48,22 +48,94 @@ export function CheckoutPage() {
             <CreditCard /> Pagamento
           </h2>
           <form onSubmit={submit}>
+            <h3>Dados de cobrança</h3>
+            <label>
+              CPF
+              <Input
+                aria-label="CPF"
+                inputMode="numeric"
+                autoComplete="off"
+                placeholder="000.000.000-00"
+                pattern="[0-9.\-]{11,14}"
+                maxLength={14}
+                required
+              />
+            </label>
+            <div>
+              <label>
+                CEP
+                <Input
+                  aria-label="CEP"
+                  inputMode="numeric"
+                  autoComplete="postal-code"
+                  placeholder="00000-000"
+                  pattern="[0-9\-]{8,9}"
+                  maxLength={9}
+                  required
+                />
+              </label>
+              <label>
+                Estado
+                <Input
+                  aria-label="Estado"
+                  autoComplete="address-level1"
+                  placeholder="UF"
+                  maxLength={2}
+                  required
+                />
+              </label>
+            </div>
+            <label>
+              Endereço
+              <Input
+                aria-label="Endereço"
+                autoComplete="street-address"
+                placeholder="Rua ou avenida"
+                required
+              />
+            </label>
+            <div>
+              <label>
+                Número
+                <Input aria-label="Número" inputMode="numeric" placeholder="123" required />
+              </label>
+              <label>
+                Complemento
+                <Input aria-label="Complemento" placeholder="Apto., bloco..." />
+              </label>
+            </div>
+            <div>
+              <label>
+                Bairro
+                <Input aria-label="Bairro" autoComplete="address-level3" required />
+              </label>
+              <label>
+                Cidade
+                <Input aria-label="Cidade" autoComplete="address-level2" required />
+              </label>
+            </div>
+            <h3>Dados do cartão</h3>
             <label>
               Nome no cartão
-              <Input required />
+              <Input autoComplete="cc-name" required />
             </label>
             <label>
               Número do cartão
-              <Input inputMode="numeric" placeholder="0000 0000 0000 0000" required />
+              <Input
+                inputMode="numeric"
+                autoComplete="cc-number"
+                placeholder="0000 0000 0000 0000"
+                required
+              />
             </label>
             <div>
               <label>
                 Validade
-                <Input placeholder="MM/AA" required />
+                <Input autoComplete="cc-exp" placeholder="MM/AA" required />
               </label>
               <label>
                 CVV
-                <Input inputMode="numeric" placeholder="000" required />
+                <Input inputMode="numeric" autoComplete="cc-csc" placeholder="000" required />
               </label>
             </div>
             <Button type="submit">Confirmar assinatura</Button>
