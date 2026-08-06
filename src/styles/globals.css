@@ -9,7 +9,16 @@ body,
   background: #1a1a1a;
 }
 body {
-  font-family: Inter, Arial, sans-serif;
+  font-family: "Lato", Arial, sans-serif;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "Oswald", "Arial Narrow", sans-serif !important;
+  letter-spacing: 0.01em;
 }
 button,
 input {
