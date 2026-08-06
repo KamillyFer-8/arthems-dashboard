@@ -22,22 +22,24 @@
 }
 .brand {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 13px;
-  min-height: 66px;
-  padding: 0 3px 24px;
+  justify-content: center;
+  gap: 3px;
+  min-height: 175px;
+  padding: 2px 3px 25px;
 }
 .brandSymbol {
-  width: 46px;
-  height: 62px;
+  width: 68px;
+  height: 98px;
   object-fit: contain;
   flex: 0 0 auto;
 }
 .brandWordmark {
-  width: 128px;
-  height: 42px;
+  width: 164px;
+  height: 86px;
   object-fit: contain;
-  object-position: left center;
+  object-position: center;
 }
 .sidebar nav {
   display: flex;
