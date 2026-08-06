@@ -1,14 +1,17 @@
 .shell {
   min-height: 100vh;
-  background: #1a1a1a;
+  background:
+    radial-gradient(circle at 83% 0%, #8b0b203d 0, transparent 30%),
+    radial-gradient(circle at 5% 100%, #5607132b 0, transparent 32%), #050506;
   color: #ffefd7;
 }
 .sidebar {
   position: fixed;
   inset: 0 auto 0 0;
   width: 250px;
-  background: #0a0a0a;
-  border-right: 1px solid #321015;
+  background: #090708d9;
+  border-right: 1px solid #7d15233f;
+  backdrop-filter: blur(22px) saturate(130%);
   padding: 25px 20px 18px;
   display: flex;
   flex-direction: column;
@@ -21,29 +24,17 @@
   display: flex;
   align-items: center;
   gap: 11px;
-  padding: 0 7px 25px;
+  padding: 0 4px 25px;
 }
-.brand > span {
-  width: 38px;
-  height: 38px;
-  display: grid;
-  place-items: center;
-  border-radius: 11px;
-  background: #b70e1c;
-  font: 22px Georgia;
+.brandSymbol {
+  width: 39px;
+  height: 48px;
+  object-fit: contain;
 }
-.brand div {
-  display: flex;
-  flex-direction: column;
-}
-.brand strong {
-  font: 600 17px Georgia;
-  letter-spacing: 2px;
-}
-.brand small {
-  font-size: 7px;
-  color: #817b76;
-  letter-spacing: 1.5px;
+.brandWordmark {
+  width: 118px;
+  height: 35px;
+  object-fit: contain;
 }
 .sidebar nav {
   display: flex;
@@ -87,8 +78,12 @@
 }
 .promo {
   margin-top: 24px;
-  background: #151313;
-  border: 1px solid #3b171b;
+  background: linear-gradient(145deg, #290b12a8, #110a0ccf);
+  border: 1px solid #8d182a66;
+  box-shadow:
+    inset 0 1px #ffffff0c,
+    0 18px 42px #0007;
+  backdrop-filter: blur(18px);
   border-radius: 14px;
   padding: 15px;
   display: flex;
@@ -163,9 +158,9 @@
   position: sticky;
   top: 0;
   z-index: 15;
-  background: #0a0a0aee;
-  border-bottom: 1px solid #292424;
-  backdrop-filter: blur(12px);
+  background: #080708bd;
+  border-bottom: 1px solid #7d152238;
+  backdrop-filter: blur(22px) saturate(130%);
 }
 .header > label {
   display: flex;

@@ -138,6 +138,21 @@ export function Table<T extends GridValidRowModel>({
         rowHeight={72}
         columnHeaderHeight={52}
         slots={{ noRowsOverlay: EmptyState }}
+        sx={{
+          backgroundColor: "#080708",
+          color: "#d8cfcb",
+          "& .MuiDataGrid-main, & .MuiDataGrid-virtualScroller, & .MuiDataGrid-row, & .MuiDataGrid-filler":
+            {
+              backgroundColor: "#080708",
+            },
+          "& .MuiDataGrid-columnHeaders, & .MuiDataGrid-columnHeader": {
+            backgroundColor: "#0d0a0b",
+          },
+          "& .MuiDataGrid-cell, & .MuiDataGrid-columnHeader": {
+            borderColor: "#3a2227",
+          },
+          "& .MuiDataGrid-row:hover": { backgroundColor: "#1d0a0e" },
+        }}
       />
     </div>
   );

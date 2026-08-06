@@ -38,6 +38,7 @@
 }
 .panel {
   overflow: hidden;
+  background: #080708d9;
 }
 .toolbar {
   display: flex;

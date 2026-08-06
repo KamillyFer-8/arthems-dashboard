@@ -29,10 +29,13 @@
   border-color: #b70e1c;
 }
 .card {
-  background: linear-gradient(145deg, #101010, #0b0b0b);
-  border: 1px solid #31282a;
+  background: linear-gradient(145deg, #160d10c7, #080708d9);
+  border: 1px solid #7d263547;
   border-radius: 14px;
-  box-shadow: 0 14px 35px #0003;
+  box-shadow:
+    inset 0 1px #ffffff0a,
+    0 18px 48px #0006;
+  backdrop-filter: blur(18px) saturate(125%);
 }
 .statCard {
   display: flex;
@@ -165,9 +168,18 @@
   color: #c6bfba;
   font-size: 14px;
   line-height: 1.45;
+  background: #080708 !important;
+}
+.table :global(.MuiDataGrid-main),
+.table :global(.MuiDataGrid-virtualScroller),
+.table :global(.MuiDataGrid-virtualScrollerContent),
+.table :global(.MuiDataGrid-virtualScrollerRenderZone),
+.table :global(.MuiDataGrid-row),
+.table :global(.MuiDataGrid-filler) {
+  background: #080708 !important;
 }
 .table :global(.MuiDataGrid-columnHeaders) {
-  background: #0d0d0d;
+  background: #0d0a0b !important;
   color: #827c77;
   border-bottom-color: #302b2b;
   font-size: 12px;

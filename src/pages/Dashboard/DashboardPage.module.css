@@ -50,11 +50,15 @@
   grid-column: 1/-1;
 }
 .orders {
-  background: #0d0d0d;
-  border: 1px solid #31282a;
+  background: #080708d9;
+  border: 1px solid #7d263547;
   border-radius: 14px;
   margin-top: 14px;
   overflow: hidden;
+  box-shadow:
+    inset 0 1px #ffffff0a,
+    0 18px 48px #0006;
+  backdrop-filter: blur(18px);
 }
 .orders h3 {
   font: 600 15px Georgia;

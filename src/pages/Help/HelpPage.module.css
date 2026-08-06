@@ -1,0 +1,91 @@
+.page {
+  padding: 42px 36px;
+}
+.page > header {
+  max-width: 720px;
+  margin-bottom: 28px;
+}
+.page > header > p {
+  color: #ef3348;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+}
+.page h1 {
+  color: #f8e8de;
+  font:
+    500 clamp(30px, 4vw, 44px) Georgia,
+    serif;
+  margin: 8px 0;
+}
+.page > header > span {
+  color: #a69994;
+  font-size: 13px;
+}
+.page > header label {
+  margin-top: 24px;
+  max-width: 540px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #846c70;
+}
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(260px, 0.7fr);
+  gap: 16px;
+}
+.articles {
+  padding: 24px;
+}
+.page h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #f2ded7;
+  font:
+    500 18px Georgia,
+    serif;
+  margin: 0 0 18px;
+}
+.page h2 svg,
+aside > article > svg {
+  color: #e13b4e;
+}
+.articles details {
+  border-top: 1px solid #54202a66;
+  padding: 17px 0;
+}
+.articles summary {
+  color: #d7cac5;
+  cursor: pointer;
+  font-size: 14px;
+}
+.articles p,
+aside p {
+  color: #998d89;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.grid aside {
+  display: grid;
+  gap: 16px;
+}
+.grid aside article {
+  padding: 22px;
+}
+.grid aside a {
+  color: #f16978;
+  font-size: 12px;
+  text-decoration: none;
+}
+@media (max-width: 800px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 520px) {
+  .page {
+    padding: 28px 17px;
+  }
+}

@@ -21,8 +21,11 @@ export function LoginPage() {
   return (
     <main className={styles.page}>
       <section className={styles.intro}>
-        <div className={styles.brand}>A</div>
-        <p>ARTHEMS · ATELIÊ & DESIGN</p>
+        <div className={styles.brandLockup}>
+          <img src="/brand/arthems-symbol.webp" alt="" />
+          <img src="/brand/arthems-wordmark.webp" alt="ARTHEMS" />
+        </div>
+        <p>PAINEL ADMINISTRATIVO</p>
         <h1>Gestão com a mesma elegância da sua marca.</h1>
         <span>Vendas, clientes e operação reunidos em uma experiência clara.</span>
       </section>

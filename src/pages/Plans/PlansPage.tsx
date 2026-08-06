@@ -1,4 +1,5 @@
-import { Check, Crown, Sparkles, Zap } from "lucide-react";
+import { Check, Crown, Zap } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 import { Button } from "../../components/ui";
 import { useAppStore } from "../../store/useAppStore";
 import styles from "./PlansPage.module.css";
@@ -22,21 +23,11 @@ const plans = [
       "Suporte prioritário",
     ],
   },
-  {
-    name: "Ateliê",
-    price: "R$ 99/mês",
-    icon: Sparkles,
-    features: [
-      "Todos os recursos Pro",
-      "Equipe ilimitada",
-      "Integrações personalizadas",
-      "Consultoria mensal",
-    ],
-  },
 ];
 
 export function PlansPage() {
   const notify = useAppStore((state) => state.notify);
+  const navigate = useNavigate();
   return (
     <section className={styles.page}>
       <header>
@@ -58,7 +49,13 @@ export function PlansPage() {
                 </li>
               ))}
             </ul>
-            <Button onClick={() => notify(`Plano ${name} selecionado.`)}>
+            <Button
+              onClick={() =>
+                name === "Essencial"
+                  ? notify("Este já é o seu plano atual.")
+                  : navigate("/planos/contratar?plano=pro")
+              }
+            >
               {name === "Essencial" ? "Plano atual" : "Escolher plano"}
             </Button>
           </article>

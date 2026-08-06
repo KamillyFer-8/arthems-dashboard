@@ -17,6 +17,14 @@ const AccountPage = lazy(() =>
 const PlansPage = lazy(() =>
   import("./pages/Plans/PlansPage").then((module) => ({ default: module.PlansPage })),
 );
+const HelpPage = lazy(() =>
+  import("./pages/Help/HelpPage").then((module) => ({ default: module.HelpPage })),
+);
+const CheckoutPage = lazy(() =>
+  import("./pages/Checkout/CheckoutPage").then((module) => ({
+    default: module.CheckoutPage,
+  })),
+);
 const ManagementPage = lazy(() =>
   import("./pages/Management/ManagementPage").then((module) => ({
     default: module.ManagementPage,
@@ -53,6 +61,8 @@ export default function App() {
           <Route path="/cupons" element={<ManagementPage type="coupons" />} />
           <Route path="/configuracoes" element={<SettingsPage />} />
           <Route path="/planos" element={<PlansPage />} />
+          <Route path="/planos/contratar" element={<CheckoutPage />} />
+          <Route path="/ajuda" element={<HelpPage />} />
           <Route path="/trocar-senha" element={<AccountPage mode="password" />} />
         </Route>
         <Route path="/" element={<Navigate to="/dashboard" replace />} />

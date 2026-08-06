@@ -12,14 +12,21 @@
   padding: 10vw;
   background: radial-gradient(circle at 20% 30%, #5b0b14, transparent 45%), #111;
 }
-.brand {
-  width: 55px;
-  height: 55px;
-  display: grid;
-  place-items: center;
-  border-radius: 15px;
-  background: #b70e1c;
-  font: 30px Georgia;
+.brandLockup {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 12px;
+}
+.brandLockup img:first-child {
+  width: 58px;
+  height: 70px;
+  object-fit: contain;
+}
+.brandLockup img:last-child {
+  width: 180px;
+  height: 48px;
+  object-fit: contain;
 }
 .intro p,
 .form > p {

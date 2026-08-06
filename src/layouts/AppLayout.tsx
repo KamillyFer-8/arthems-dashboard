@@ -28,11 +28,8 @@ function Sidebar({ close }: { close?: () => void }) {
   return (
     <aside className={styles.sidebar} data-testid="sidebar">
       <div className={styles.brand}>
-        <span>A</span>
-        <div>
-          <strong>ARTHEMS</strong>
-          <small>ATELIÊ & DESIGN</small>
-        </div>
+        <img className={styles.brandSymbol} src="/brand/arthems-symbol.webp" alt="" />
+        <img className={styles.brandWordmark} src="/brand/arthems-wordmark.webp" alt="ARTHEMS" />
       </div>
       <nav aria-label="Navegação principal">
         <p>MENU</p>
@@ -53,10 +50,10 @@ function Sidebar({ close }: { close?: () => void }) {
           <Settings size={19} />
           Configurações
         </NavLink>
-        <a href="#ajuda">
+        <NavLink to="/ajuda" onClick={close}>
           <CircleHelp size={19} />
           Central de ajuda
-        </a>
+        </NavLink>
       </nav>
       <div className={styles.promo}>
         <Gift size={18} />
