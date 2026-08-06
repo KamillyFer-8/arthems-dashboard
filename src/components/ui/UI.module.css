@@ -61,9 +61,10 @@
 .statCard strong {
   display: block;
   color: #ffefd7;
-  font:
-    500 20px Georgia,
-    serif;
+  font-family: "Lato", Arial, sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
   margin: 5px 0;
 }
 .chartCard {
