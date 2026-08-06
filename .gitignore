@@ -45,4 +45,5 @@ next-env.d.ts
 /tmp/
 /.openai/
 /.dev-vite.*.log
+/.dev-vite-live.*.log
 /.preview.*.log

@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite --configLoader runner",
     "build": "tsc --noEmit && vite build --configLoader runner && node scripts/prepare-hosting.mjs",
+    "build:vercel": "tsc --noEmit && vite build --configLoader runner",
     "preview": "vite preview --configLoader runner",
     "test": "jest --runInBand",
     "test:watch": "jest --watch",
