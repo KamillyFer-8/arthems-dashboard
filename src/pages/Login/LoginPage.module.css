@@ -8,8 +8,8 @@
 .intro {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  padding: clamp(28px, 4.5vw, 68px) clamp(40px, 8vw, 110px);
+  justify-content: flex-start;
+  padding: clamp(18px, 2vw, 28px) clamp(40px, 8vw, 110px) 40px;
   background: radial-gradient(circle at 20% 30%, #5b0b14, transparent 45%), #111;
 }
 .brandLockup {
@@ -24,10 +24,12 @@
   margin-bottom: 0;
 }
 .brandLockup img:first-child {
-  width: 170px;
-  height: 240px;
+  width: 190px;
+  height: 268px;
   object-fit: contain;
   flex: 0 0 auto;
+  margin-bottom: -28px;
+  transform: translateX(10px);
 }
 .brandLockup img:last-child {
   width: 320px;
@@ -120,14 +122,16 @@
     grid-template-columns: 1fr;
   }
   .intro {
-    padding: 50px 24px;
+    padding: 20px 24px 40px;
   }
   .brandLockup {
     width: 100%;
   }
   .brandLockup img:first-child {
-    width: 132px;
-    height: 184px;
+    width: 150px;
+    height: 210px;
+    margin-bottom: -20px;
+    transform: translateX(8px);
   }
   .brandLockup img:last-child {
     width: min(290px, 88vw);
