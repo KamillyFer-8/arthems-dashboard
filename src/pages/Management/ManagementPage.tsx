@@ -1,6 +1,6 @@
 ﻿import { Menu, MenuItem } from "@mui/material";
 import type { GridColDef } from "@mui/x-data-grid";
-import { ChevronDown, Pencil, Plus, Trash2, TrendingUp } from "lucide-react";
+import { ChevronDown, Eye, Pencil, Plus, Trash2, TrendingUp } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   Badge,
@@ -18,6 +18,7 @@ import { customersService } from "../../services/customers.service";
 import { ordersService } from "../../services/orders.service";
 import { productsService } from "../../services/products.service";
 import { useAppStore } from "../../store/useAppStore";
+import type { Order, Status } from "../../types";
 import styles from "./ManagementPage.module.css";
 
 type PageType = "products" | "orders" | "customers" | "inventory" | "coupons";
@@ -33,6 +34,13 @@ interface Row {
   imageFront?: string;
   imageBack?: string;
   color?: string;
+  date?: string;
+  payment?: string;
+  address?: string;
+  items?: number;
+  phone?: string;
+  since?: string;
+  history?: Order[];
 }
 const copy = {
   products: ["Produtos", "Gerencie seu catálogo, preços e disponibilidade."],
@@ -109,16 +117,25 @@ async function loadRows(type: PageType): Promise<Row[]> {
       detail: o.product,
       value: money(o.total),
       status: o.status,
+      date: o.date,
+      payment: o.payment,
+      address: o.address,
+      items: o.items,
     }));
-  if (type === "customers")
-    return (await customersService.list()).map((c) => ({
+  if (type === "customers") {
+    const [customers, orders] = await Promise.all([customersService.list(), ordersService.list()]);
+    return customers.map((c) => ({
       id: c.id,
       primary: c.name,
       secondary: c.email,
       detail: `${c.orders} pedidos`,
       value: money(c.total),
       status: c.status,
+      phone: c.phone,
+      since: c.since,
+      history: orders.filter((order) => order.customer === c.name),
     }));
+  }
   return (await couponsService.list()).map((c) => ({
     id: c.id,
     primary: c.code,
@@ -143,6 +160,7 @@ export function ManagementPage({ type }: { type: PageType }) {
   const [name, setName] = useState("");
   const [price, setPrice] = useState("");
   const [stock, setStock] = useState("");
+  const [orderStatus, setOrderStatus] = useState<Status>("Processando");
   const refresh = useCallback(async () => {
     setLoading(true);
     setRows(await loadRows(type));
@@ -171,6 +189,7 @@ export function ManagementPage({ type }: { type: PageType }) {
     setName(row?.primary ?? "");
     setPrice(row?.price?.toString() ?? "");
     setStock(row?.stock?.toString() ?? "");
+    setOrderStatus((row?.status as Status) ?? "Processando");
     setModal(true);
   };
   const save = async () => {
@@ -194,11 +213,13 @@ export function ManagementPage({ type }: { type: PageType }) {
           color: "Off-white",
           sizes: ["P", "M", "G", "GG"],
         });
-    } else if (type === "inventory" && editing)
+    } else if (type === "orders" && editing)
+      await ordersService.updateStatus(String(editing.id), orderStatus);
+    else if (type === "inventory" && editing)
       await productsService.update(Number(editing.id), { stock: Number(stock) });
     else if (type === "customers" && !editing) await customersService.create(name);
     else if (type === "coupons") {
-      if (editing) await couponsService.toggle(Number(editing.id));
+      if (editing) await couponsService.toggle(Number(editing.id), editing.status !== "Ativo");
       else await couponsService.create(name);
     }
     setModal(false);
@@ -241,8 +262,11 @@ export function ManagementPage({ type }: { type: PageType }) {
       sortable: false,
       renderCell: ({ row }) => (
         <div className={styles.actions}>
-          <button aria-label={`Editar ${row.primary}`} onClick={() => openForm(row)}>
-            <Pencil size={15} />
+          <button
+            aria-label={`${type === "orders" || type === "customers" ? "Visualizar" : "Editar"} ${row.primary}`}
+            onClick={() => openForm(row)}
+          >
+            {type === "orders" || type === "customers" ? <Eye size={15} /> : <Pencil size={15} />}
           </button>
           {(type === "products" || type === "coupons") && (
             <button aria-label={`Excluir ${row.primary}`} onClick={() => void remove(row)}>
@@ -261,9 +285,11 @@ export function ManagementPage({ type }: { type: PageType }) {
           <h1>{title[0]}</h1>
           <span>{title[1]}</span>
         </div>
-        <Button onClick={() => openForm()}>
-          <Plus size={16} /> Adicionar novo
-        </Button>
+        {(["products", "customers", "coupons"] as PageType[]).includes(type) && (
+          <Button onClick={() => openForm()}>
+            <Plus size={16} /> Adicionar novo
+          </Button>
+        )}
       </header>
       <div className={styles.stats}>
         {stats[type].map(([label, value]) => (
@@ -329,14 +355,22 @@ export function ManagementPage({ type }: { type: PageType }) {
       </Card>
       <Modal
         open={modal}
-        title={editing ? `Editar ${editing.primary}` : `Novo registro em ${title[0]}`}
+        title={
+          editing
+            ? `${type === "orders" || type === "customers" ? "Detalhes de" : "Editar"} ${editing.primary}`
+            : `Novo registro em ${title[0]}`
+        }
         onClose={() => setModal(false)}
         actions={
           <>
             <button className={styles.cancel} onClick={() => setModal(false)}>
               Cancelar
             </button>
-            <Button onClick={() => void save()}>Salvar</Button>
+            {type !== "customers" || !editing ? (
+              <Button onClick={() => void save()}>
+                {type === "orders" ? "Atualizar status" : "Salvar"}
+              </Button>
+            ) : null}
           </>
         }
       >
@@ -353,15 +387,96 @@ export function ManagementPage({ type }: { type: PageType }) {
               </figure>
             </div>
           )}
-          <label>
-            Nome
-            <Input
-              aria-label="Nome"
-              value={name}
-              onChange={(event) => setName(event.target.value)}
-              placeholder="Nome do registro"
-            />
-          </label>
+          {type === "orders" && editing ? (
+            <div className={styles.details} data-testid="order-details">
+              <dl>
+                <div>
+                  <dt>Cliente</dt>
+                  <dd>{editing.secondary}</dd>
+                </div>
+                <div>
+                  <dt>Produto</dt>
+                  <dd>{editing.detail}</dd>
+                </div>
+                <div>
+                  <dt>Data</dt>
+                  <dd>{editing.date}</dd>
+                </div>
+                <div>
+                  <dt>Pagamento</dt>
+                  <dd>{editing.payment}</dd>
+                </div>
+                <div>
+                  <dt>Entrega</dt>
+                  <dd>{editing.address}</dd>
+                </div>
+                <div>
+                  <dt>Itens</dt>
+                  <dd>{editing.items}</dd>
+                </div>
+                <div>
+                  <dt>Total</dt>
+                  <dd>{editing.value}</dd>
+                </div>
+              </dl>
+              <label>
+                Status do pedido
+                <select
+                  aria-label="Status do pedido"
+                  value={orderStatus}
+                  onChange={(event) => setOrderStatus(event.target.value as Status)}
+                >
+                  {(["Pago", "Processando", "Enviado", "Cancelado"] as Status[]).map((status) => (
+                    <option key={status}>{status}</option>
+                  ))}
+                </select>
+              </label>
+            </div>
+          ) : type === "customers" && editing ? (
+            <div className={styles.details} data-testid="customer-details">
+              <dl>
+                <div>
+                  <dt>E-mail</dt>
+                  <dd>{editing.secondary}</dd>
+                </div>
+                <div>
+                  <dt>Telefone</dt>
+                  <dd>{editing.phone}</dd>
+                </div>
+                <div>
+                  <dt>Cliente desde</dt>
+                  <dd>{editing.since}</dd>
+                </div>
+                <div>
+                  <dt>Total investido</dt>
+                  <dd>{editing.value}</dd>
+                </div>
+              </dl>
+              <h3>Histórico de pedidos</h3>
+              {editing.history?.length ? (
+                editing.history.map((order) => (
+                  <article className={styles.historyItem} key={order.id}>
+                    <strong>{order.id}</strong>
+                    <span>{order.product}</span>
+                    <Badge tone={badgeTone(order.status)}>{order.status}</Badge>
+                  </article>
+                ))
+              ) : (
+                <p>Nenhum pedido encontrado para esta cliente.</p>
+              )}
+            </div>
+          ) : (
+            <label>
+              Nome
+              <Input
+                aria-label="Nome"
+                value={name}
+                onChange={(event) => setName(event.target.value)}
+                placeholder="Nome do registro"
+                required
+              />
+            </label>
+          )}
           {type === "products" && (
             <label>
               Preço

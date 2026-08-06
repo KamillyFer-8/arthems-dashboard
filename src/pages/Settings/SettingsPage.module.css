@@ -77,3 +77,25 @@
     grid-template-columns: 1fr;
   }
 }
+.themeChoices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.themeChoices button {
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid #533039;
+  border-radius: 10px;
+  background: #100b0d;
+  color: #bdb4af;
+  cursor: pointer;
+}
+.themeChoices .selected {
+  border-color: #d11729;
+  background: #2b0d13;
+  color: #ffefd7;
+}

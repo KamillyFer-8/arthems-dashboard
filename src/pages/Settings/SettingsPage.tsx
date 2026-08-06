@@ -1,10 +1,10 @@
-import { Bell, KeyRound, User, SlidersHorizontal } from "lucide-react";
+import { Bell, KeyRound, Moon, Sun, User, SlidersHorizontal } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { Button, Card, Input } from "../../components/ui";
 import { useAppStore } from "../../store/useAppStore";
 import styles from "./SettingsPage.module.css";
 export function SettingsPage() {
-  const { user, preferences, updatePreferences, notify } = useAppStore();
+  const { user, preferences, updatePreferences, notify, theme, toggleTheme } = useAppStore();
   const navigate = useNavigate();
   return (
     <section className={styles.page}>
@@ -27,6 +27,26 @@ export function SettingsPage() {
             <Input defaultValue={user?.email} />
           </label>
           <Button onClick={() => notify("Perfil atualizado com sucesso.")}>Salvar perfil</Button>
+        </Card>
+        <Card>
+          <h2>{theme === "dark" ? <Moon /> : <Sun />} Aparência</h2>
+          <p>Escolha o contraste mais confortável para o dashboard.</p>
+          <div className={styles.themeChoices} role="group" aria-label="Tema do dashboard">
+            <button
+              className={theme === "dark" ? styles.selected : ""}
+              onClick={() => theme !== "dark" && toggleTheme()}
+              aria-pressed={theme === "dark"}
+            >
+              <Moon size={18} /> Escuro
+            </button>
+            <button
+              className={theme === "light" ? styles.selected : ""}
+              onClick={() => theme !== "light" && toggleTheme()}
+              aria-pressed={theme === "light"}
+            >
+              <Sun size={18} /> Claro
+            </button>
+          </div>
         </Card>
         <Card>
           <h2>

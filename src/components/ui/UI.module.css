@@ -194,6 +194,21 @@
 .table :global(.MuiDataGrid-row:hover) {
   background: #190d0f;
 }
+:global([data-theme="light"]) .card,
+:global([data-theme="light"]) .table :global(.MuiDataGrid-root),
+:global([data-theme="light"]) .table :global(.MuiDataGrid-main),
+:global([data-theme="light"]) .table :global(.MuiDataGrid-virtualScroller),
+:global([data-theme="light"]) .table :global(.MuiDataGrid-row) {
+  background: #fffaf6;
+  color: #38262a;
+  border-color: #d8c1c5;
+}
+:global([data-theme="light"]) .input,
+:global([data-theme="light"]) .search {
+  background: #fffaf6;
+  color: #38262a;
+  border-color: #cbaeb4;
+}
 .table :global(.MuiDataGrid-iconButtonContainer),
 .table :global(.MuiDataGrid-menuIcon) {
   color: #aaa;

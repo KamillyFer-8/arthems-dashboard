@@ -174,7 +174,7 @@ export let products: Product[] = [
 export const replaceProducts = (value: Product[]) => {
   products = value;
 };
-export const orders: Order[] = [
+export let orders: Order[] = [
   {
     id: "ART-1048",
     customer: "Marina Costa",
@@ -182,6 +182,9 @@ export const orders: Order[] = [
     total: 189.9,
     status: "Pago",
     date: "Hoje, 14:32",
+    payment: "Cartão de crédito",
+    address: "Rua das Acácias, 120 · Fortaleza/CE",
+    items: 1,
   },
   {
     id: "ART-1047",
@@ -190,6 +193,9 @@ export const orders: Order[] = [
     total: 146.9,
     status: "Enviado",
     date: "Hoje, 13:18",
+    payment: "PIX",
+    address: "Av. Beira-Mar, 845 · Fortaleza/CE",
+    items: 1,
   },
   {
     id: "ART-1046",
@@ -198,6 +204,9 @@ export const orders: Order[] = [
     total: 146.9,
     status: "Processando",
     date: "Hoje, 11:45",
+    payment: "Cartão de crédito",
+    address: "Rua Silva Jatahy, 310 · Fortaleza/CE",
+    items: 1,
   },
   {
     id: "ART-1045",
@@ -206,6 +215,9 @@ export const orders: Order[] = [
     total: 146.9,
     status: "Pago",
     date: "Ontem, 18:06",
+    payment: "PIX",
+    address: "Rua Leonardo Mota, 770 · Fortaleza/CE",
+    items: 1,
   },
   {
     id: "ART-1044",
@@ -214,10 +226,25 @@ export const orders: Order[] = [
     total: 146.9,
     status: "Cancelado",
     date: "Ontem, 16:22",
+    payment: "Boleto",
+    address: "Av. Santos Dumont, 1510 · Fortaleza/CE",
+    items: 1,
   },
 ];
+export const replaceOrders = (value: Order[]) => {
+  orders = value;
+};
 export let customers: Customer[] = [
-  { id: 1, name: "Marina Costa", email: "marina@email.com", orders: 8, total: 2480, status: "VIP" },
+  {
+    id: 1,
+    name: "Marina Costa",
+    email: "marina@email.com",
+    orders: 8,
+    total: 2480,
+    status: "VIP",
+    phone: "(85) 99991-1200",
+    since: "Março de 2024",
+  },
   {
     id: 2,
     name: "Bruna Mendes",
@@ -225,6 +252,8 @@ export let customers: Customer[] = [
     orders: 5,
     total: 1419,
     status: "Recorrente",
+    phone: "(85) 99982-4050",
+    since: "Junho de 2024",
   },
   {
     id: 3,
@@ -233,8 +262,19 @@ export let customers: Customer[] = [
     orders: 3,
     total: 789.7,
     status: "Ativo",
+    phone: "(85) 98814-7732",
+    since: "Janeiro de 2025",
   },
-  { id: 4, name: "Ana Beatriz", email: "ana@email.com", orders: 6, total: 1982, status: "VIP" },
+  {
+    id: 4,
+    name: "Ana Beatriz",
+    email: "ana@email.com",
+    orders: 6,
+    total: 1982,
+    status: "VIP",
+    phone: "(85) 99744-2201",
+    since: "Fevereiro de 2024",
+  },
   {
     id: 5,
     name: "Isabela Lima",
@@ -242,6 +282,8 @@ export let customers: Customer[] = [
     orders: 1,
     total: 179.9,
     status: "Novo",
+    phone: "(85) 99116-8830",
+    since: "Agosto de 2026",
   },
 ];
 export const replaceCustomers = (value: Customer[]) => {

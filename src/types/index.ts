@@ -28,6 +28,9 @@ export interface Order {
   total: number;
   status: Status;
   date: string;
+  payment: string;
+  address: string;
+  items: number;
 }
 export interface Customer {
   id: number;
@@ -36,6 +39,8 @@ export interface Customer {
   orders: number;
   total: number;
   status: "VIP" | "Recorrente" | "Ativo" | "Novo";
+  phone: string;
+  since: string;
 }
 export interface Coupon {
   id: number;

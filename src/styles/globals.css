@@ -8,6 +8,12 @@ body,
   min-height: 100%;
   background: #1a1a1a;
 }
+html[data-theme="light"],
+html[data-theme="light"] body,
+html[data-theme="light"] #root {
+  background: #eee7e2;
+  color-scheme: light;
+}
 body {
   font-family: "Lato", Arial, sans-serif;
 }
@@ -21,12 +27,16 @@ h6 {
   letter-spacing: 0.01em;
 }
 button,
-input {
+input,
+select,
+textarea {
   font: inherit;
 }
 button:focus-visible,
 input:focus-visible,
-a:focus-visible {
+a:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
   outline: 3px solid #d11729;
   outline-offset: 2px;
 }

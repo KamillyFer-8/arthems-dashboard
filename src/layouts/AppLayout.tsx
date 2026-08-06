@@ -84,11 +84,12 @@ export function AppLayout() {
     user,
     logout,
     theme,
+    preferences,
   } = useAppStore();
   const [anchor, setAnchor] = useState<HTMLElement | null>(null);
   const navigate = useNavigate();
   return (
-    <div className={styles.shell} data-theme={theme}>
+    <div className={styles.shell} data-theme={theme} data-compact={preferences.compactMode}>
       <div className={styles.desktop}>
         <Sidebar />
       </div>

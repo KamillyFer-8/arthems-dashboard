@@ -231,6 +231,36 @@
   color: #f6e9df !important;
   border: 1px solid #401117;
 }
+.shell[data-theme="light"] {
+  background: #eee7e2;
+  color: #29151a;
+}
+.shell[data-theme="light"] .sidebar,
+.shell[data-theme="light"] .header {
+  background: #f7f1eded;
+  color: #29151a;
+  border-color: #b78d95;
+}
+.shell[data-theme="light"] .sidebar nav a {
+  color: #67595b;
+}
+.shell[data-theme="light"] .sidebar nav .active {
+  color: #fff8f1;
+}
+.shell[data-theme="light"] .header input,
+.shell[data-theme="light"] .headerActions button {
+  color: #29151a;
+}
+.shell[data-compact="true"] .header {
+  height: 54px;
+}
+.shell[data-compact="true"] .sidebar nav a {
+  height: 36px;
+  margin-block: 1px;
+}
+.shell[data-compact="true"] .main {
+  font-size: 0.94rem;
+}
 @media (max-width: 760px) {
   .desktop {
     display: none;
