@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite --configLoader runner",
-    "build": "tsc --noEmit && vite build --configLoader runner",
+    "build": "tsc --noEmit && vite build --configLoader runner && node scripts/prepare-hosting.mjs",
     "preview": "vite preview --configLoader runner",
     "test": "jest --runInBand",
     "test:watch": "jest --watch",
