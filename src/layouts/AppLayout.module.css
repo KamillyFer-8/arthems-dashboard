@@ -23,18 +23,21 @@
 .brand {
   display: flex;
   align-items: center;
-  gap: 11px;
-  padding: 0 4px 25px;
+  gap: 13px;
+  min-height: 66px;
+  padding: 0 3px 24px;
 }
 .brandSymbol {
-  width: 39px;
-  height: 48px;
+  width: 46px;
+  height: 62px;
   object-fit: contain;
+  flex: 0 0 auto;
 }
 .brandWordmark {
-  width: 118px;
-  height: 35px;
+  width: 128px;
+  height: 42px;
   object-fit: contain;
+  object-position: left center;
 }
 .sidebar nav {
   display: flex;

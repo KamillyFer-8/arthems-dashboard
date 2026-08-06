@@ -15,18 +15,21 @@
 .brandLockup {
   display: flex;
   align-items: center;
-  gap: 15px;
-  margin-bottom: 12px;
+  gap: 24px;
+  min-height: 96px;
+  margin-bottom: 18px;
 }
 .brandLockup img:first-child {
-  width: 58px;
-  height: 70px;
+  width: 68px;
+  height: 96px;
   object-fit: contain;
+  flex: 0 0 auto;
 }
 .brandLockup img:last-child {
-  width: 180px;
-  height: 48px;
+  width: 210px;
+  height: 66px;
   object-fit: contain;
+  object-position: left center;
 }
 .intro p,
 .form > p {
