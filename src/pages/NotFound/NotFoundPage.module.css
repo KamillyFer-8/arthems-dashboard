@@ -1,0 +1,29 @@
+.page {
+  min-height: 100vh;
+  background: #0a0a0a;
+  color: #ffefd7;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  text-align: center;
+  padding: 20px;
+}
+.page span {
+  font: 700 90px Georgia;
+  color: #b70e1c;
+}
+.page h1 {
+  font: 500 30px Georgia;
+  margin: 0;
+}
+.page p {
+  color: #8f8983;
+}
+.page a {
+  color: #ffefd7;
+  background: #b70e1c;
+  padding: 11px 16px;
+  border-radius: 9px;
+  text-decoration: none;
+  margin-top: 12px;
+}

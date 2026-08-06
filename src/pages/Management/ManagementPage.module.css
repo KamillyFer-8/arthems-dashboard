@@ -1,0 +1,245 @@
+.page {
+  padding: 33px 35px;
+}
+.heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+.heading p {
+  margin: 0 0 6px;
+  color: #d11729;
+  font-size: 9px;
+  letter-spacing: 1.2px;
+  font-weight: 800;
+}
+.heading h1 {
+  margin: 0;
+  color: #ffefd7;
+  font: 500 28px Georgia;
+}
+.heading span {
+  display: block;
+  color: #8f8983;
+  font-size: 12px;
+  margin-top: 6px;
+}
+.heading button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.panel {
+  overflow: hidden;
+}
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border-bottom: 1px solid #292526;
+}
+.filter {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid #342d2e;
+  background: #111;
+  color: #a59e98;
+  border-radius: 9px;
+  padding: 9px 11px;
+}
+.primary {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  justify-content: flex-start;
+}
+.primary > img {
+  width: 38px;
+  height: 42px;
+  object-fit: cover;
+  border-radius: 6px;
+  background: #171414;
+}
+.primary > div {
+  display: flex;
+  flex-direction: column;
+}
+.primary strong {
+  color: #ffefd7;
+  font-size: 14px;
+}
+.primary small {
+  font-size: 11px;
+  color: #7f7974;
+  margin-top: 3px;
+}
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.actions button {
+  width: 29px;
+  height: 29px;
+  border: 1px solid #3b3031;
+  border-radius: 7px;
+  background: #161313;
+  color: #b8b0aa;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.actions button:hover {
+  color: #d11729;
+}
+.footer {
+  min-height: 57px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 15px;
+  border-top: 1px solid #292526;
+  color: #817b76;
+  font-size: 12px;
+}
+.form {
+  display: grid;
+  gap: 12px;
+}
+.form label {
+  display: grid;
+  gap: 6px;
+  color: #aba39d;
+  font-size: 11px;
+}
+.cancel {
+  border: 1px solid #3b3031;
+  background: transparent;
+  color: #aaa;
+  border-radius: 9px;
+  padding: 9px 13px;
+}
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.gallery button {
+  min-width: 0;
+  border: 1px solid #31282a;
+  border-radius: 13px;
+  background: #0d0d0d;
+  color: #ffefd7;
+  text-align: left;
+  padding: 9px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.gallery button:hover {
+  border-color: #7f121d;
+  transform: translateY(-2px);
+}
+.gallery button > div {
+  height: 160px;
+  overflow: hidden;
+  border-radius: 9px;
+  background: #080808;
+  margin-bottom: 10px;
+}
+.gallery img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.gallery span {
+  color: #d11729;
+  font-size: 8px;
+  letter-spacing: 0.7px;
+}
+.gallery strong {
+  display: block;
+  font:
+    500 12px Georgia,
+    serif;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin: 4px 0;
+}
+.gallery small {
+  color: #817b76;
+  font-size: 8px;
+}
+.productViews {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+.productViews figure {
+  margin: 0;
+  background: #080808;
+  border: 1px solid #31282a;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.productViews img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  display: block;
+}
+.productViews figcaption {
+  padding: 7px;
+  text-align: center;
+  color: #8f8983;
+  font-size: 9px;
+}
+@media (max-width: 760px) {
+  .page {
+    padding: 24px 17px;
+  }
+  .heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 15px;
+  }
+  .heading button {
+    width: 100%;
+    justify-content: center;
+  }
+  .stats {
+    grid-template-columns: 1fr;
+  }
+  .toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .filter {
+    margin-left: 0;
+    justify-content: space-between;
+  }
+  .footer {
+    align-items: flex-start;
+    gap: 8px;
+    flex-direction: column;
+  }
+  .gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  .gallery {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

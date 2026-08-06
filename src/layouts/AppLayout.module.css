@@ -1,0 +1,258 @@
+.shell {
+  min-height: 100vh;
+  background: #1a1a1a;
+  color: #ffefd7;
+}
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: 250px;
+  background: #0a0a0a;
+  border-right: 1px solid #321015;
+  padding: 25px 20px 18px;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  z-index: 20;
+  scrollbar-width: thin;
+  scrollbar-color: #5c1018 #0a0a0a;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 0 7px 25px;
+}
+.brand > span {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  background: #b70e1c;
+  font: 22px Georgia;
+}
+.brand div {
+  display: flex;
+  flex-direction: column;
+}
+.brand strong {
+  font: 600 17px Georgia;
+  letter-spacing: 2px;
+}
+.brand small {
+  font-size: 7px;
+  color: #817b76;
+  letter-spacing: 1.5px;
+}
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+}
+.sidebar nav p {
+  font-size: 9px;
+  color: #716b67;
+  letter-spacing: 1.4px;
+  font-weight: 800;
+  margin: 17px 10px 7px;
+}
+.sidebar nav a {
+  height: 43px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 12px;
+  color: #918b86;
+  text-decoration: none;
+  font-size: 13px;
+  margin: 2px 0;
+}
+.sidebar nav a:hover,
+.sidebar nav .active {
+  background: #190d0f;
+  color: #ffefd7;
+}
+.sidebar nav .active {
+  background: linear-gradient(90deg, #b70e1c, #870914);
+  box-shadow: 0 8px 22px #b70e1c3b;
+}
+.sidebar nav b {
+  margin-left: auto;
+  background: #ffefd7;
+  color: #b70e1c;
+  padding: 4px 6px;
+  border-radius: 7px;
+  font-size: 9px;
+}
+.promo {
+  margin-top: 24px;
+  background: #151313;
+  border: 1px solid #3b171b;
+  border-radius: 14px;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+.promo > svg {
+  color: #d11729;
+}
+.promo strong {
+  font: 600 13px Georgia;
+}
+.promo p {
+  font-size: 10px;
+  color: #8f8983;
+  line-height: 1.5;
+  margin: 0;
+}
+.promo .planLink {
+  width: 100%;
+  border: 1px solid #80111c;
+  border-radius: 8px;
+  background: #260b0f;
+  color: #ffdad9;
+  padding: 9px;
+  text-align: center;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 800;
+}
+.profile {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  border-top: 1px solid #292626;
+  padding: 16px 5px 4px;
+  margin-top: 16px;
+}
+.profile > span,
+.user > span {
+  width: 33px;
+  height: 33px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #b70e1c;
+  color: #ffefd7;
+  font-size: 10px;
+  font-weight: 800;
+}
+.profile div {
+  display: flex;
+  flex-direction: column;
+}
+.profile strong {
+  font-size: 11px;
+}
+.profile small {
+  font-size: 9px;
+  color: #817b76;
+}
+.content {
+  margin-left: 250px;
+  min-width: 0;
+}
+.header {
+  height: 66px;
+  display: flex;
+  align-items: center;
+  padding: 0 32px;
+  position: sticky;
+  top: 0;
+  z-index: 15;
+  background: #0a0a0aee;
+  border-bottom: 1px solid #292424;
+  backdrop-filter: blur(12px);
+}
+.header > label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #777;
+  width: min(420px, 50vw);
+}
+.header input {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #ffefd7;
+}
+.headerActions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+.headerActions > button {
+  border: 0;
+  background: transparent;
+  color: #ffefd7;
+  cursor: pointer;
+  position: relative;
+}
+.headerActions > button i {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #d11729;
+  right: 0;
+  top: 0;
+}
+.user {
+  display: flex !important;
+  align-items: center;
+  gap: 8px;
+}
+.mobileMenu {
+  display: none;
+  border: 0;
+  background: transparent;
+  color: #ffefd7;
+}
+.main {
+  padding-bottom: 36px;
+}
+.drawer {
+  width: 250px !important;
+  background: #0a0a0a !important;
+}
+.drawer .sidebar {
+  position: static;
+}
+.accountMenu {
+  background: #111 !important;
+  color: #f6e9df !important;
+  border: 1px solid #401117;
+}
+@media (max-width: 760px) {
+  .desktop {
+    display: none;
+  }
+  .content {
+    margin-left: 0;
+  }
+  .mobileMenu {
+    display: block;
+  }
+  .header {
+    padding: 0 16px;
+  }
+  .header > label {
+    width: 100%;
+  }
+  .user {
+    font-size: 0;
+  }
+  .drawer .sidebar {
+    height: 100%;
+    width: 250px;
+  }
+  .main {
+    padding-bottom: 20px;
+  }
+}

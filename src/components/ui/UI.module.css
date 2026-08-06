@@ -1,0 +1,218 @@
+.button {
+  border: 0;
+  border-radius: 9px;
+  background: #b70e1c;
+  color: #ffefd7;
+  padding: 10px 15px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.button:hover {
+  background: #d11729;
+  transform: translateY(-1px);
+}
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.input {
+  width: 100%;
+  border: 1px solid #3b3031;
+  border-radius: 9px;
+  background: #121111;
+  color: #ffefd7;
+  padding: 11px 12px;
+  outline: 0;
+}
+.input:focus {
+  border-color: #b70e1c;
+}
+.card {
+  background: linear-gradient(145deg, #101010, #0b0b0b);
+  border: 1px solid #31282a;
+  border-radius: 14px;
+  box-shadow: 0 14px 35px #0003;
+}
+.statCard {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 17px;
+}
+.statCard .icon {
+  display: grid;
+  place-items: center;
+  width: 39px;
+  height: 39px;
+  border-radius: 10px;
+  background: #260e12;
+  color: #d11729;
+}
+.statCard p,
+.statCard small {
+  margin: 0;
+  color: #8f8983;
+  font-size: 10px;
+}
+.statCard strong {
+  display: block;
+  color: #ffefd7;
+  font:
+    500 20px Georgia,
+    serif;
+  margin: 5px 0;
+}
+.chartCard {
+  min-width: 0;
+}
+.chartCard header {
+  padding: 17px 19px;
+  border-bottom: 1px solid #292526;
+}
+.chartCard h3 {
+  margin: 0;
+  color: #ffefd7;
+  font:
+    600 15px Georgia,
+    serif;
+}
+.chartCard p {
+  margin: 5px 0 0;
+  color: #817b76;
+  font-size: 10px;
+}
+.chartBody {
+  height: 220px;
+  padding: 14px;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border-radius: 12px;
+  padding: 6px 8px;
+  font-size: 9px;
+  font-weight: 800;
+}
+.badge i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.good {
+  background: #10291e;
+  color: #68c391;
+}
+.warn {
+  background: #29200f;
+  color: #d1a84e;
+}
+.bad {
+  background: #2a1013;
+  color: #d26871;
+}
+.neutral {
+  background: #1d1b23;
+  color: #aaa0c1;
+}
+.search {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 220px;
+  border: 1px solid #312c2c;
+  border-radius: 9px;
+  padding: 9px 11px;
+  color: #77716c;
+  background: #0e0e0e;
+}
+.search input {
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #ffefd7;
+  width: 100%;
+}
+.dialog {
+  background: #111 !important;
+  color: #ffefd7 !important;
+  border: 1px solid #54131a;
+  border-radius: 16px !important;
+  padding: 24px;
+  min-width: min(420px, 90vw);
+}
+.dialog h2 {
+  font:
+    600 20px Georgia,
+    serif;
+  margin-top: 0;
+}
+.dialog footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 18px;
+}
+.table {
+  height: 420px;
+  width: 100%;
+  --DataGrid-containerBackground: #0d0d0d;
+}
+.table :global(.MuiDataGrid-root) {
+  border: 0;
+  color: #c6bfba;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.table :global(.MuiDataGrid-columnHeaders) {
+  background: #0d0d0d;
+  color: #827c77;
+  border-bottom-color: #302b2b;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  font-weight: 800;
+}
+.table :global(.MuiDataGrid-cell) {
+  border-bottom-color: #282424;
+  padding-inline: 16px;
+}
+.table :global(.MuiDataGrid-row:hover) {
+  background: #190d0f;
+}
+.table :global(.MuiDataGrid-iconButtonContainer),
+.table :global(.MuiDataGrid-menuIcon) {
+  color: #aaa;
+}
+.empty,
+.loading {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 6px;
+  color: #847d78;
+  text-align: center;
+}
+.empty strong {
+  color: #ffefd7;
+}
+.empty p {
+  margin: 0;
+  font-size: 10px;
+}
+.loading {
+  min-height: 180px;
+}
+.loading span {
+  font-size: 10px;
+}
+.iconButton {
+  border: 0;
+  background: transparent;
+  color: #ffefd7;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}

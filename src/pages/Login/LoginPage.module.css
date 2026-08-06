@@ -1,0 +1,97 @@
+.page {
+  min-height: 100vh;
+  background: #0a0a0a;
+  color: #ffefd7;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+}
+.intro {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 10vw;
+  background: radial-gradient(circle at 20% 30%, #5b0b14, transparent 45%), #111;
+}
+.brand {
+  width: 55px;
+  height: 55px;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  background: #b70e1c;
+  font: 30px Georgia;
+}
+.intro p,
+.form > p {
+  font-size: 9px;
+  letter-spacing: 1.4px;
+  color: #d11729;
+  font-weight: 800;
+}
+.intro h1 {
+  font: 500 clamp(32px, 5vw, 65px) Georgia;
+  max-width: 720px;
+  margin: 15px 0;
+}
+.intro span {
+  color: #9b948e;
+  max-width: 500px;
+  line-height: 1.7;
+}
+.form {
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding: 8vw;
+  max-width: 520px;
+  width: 100%;
+}
+.form h2 {
+  font: 500 28px Georgia;
+  margin: 0;
+}
+.form > span,
+.form small {
+  color: #8f8983;
+  font-size: 11px;
+}
+.form label {
+  display: grid;
+  gap: 7px;
+  font-size: 11px;
+}
+.form [role="alert"] {
+  color: #e57b84;
+  font-size: 10px;
+}
+.form button {
+  margin-top: 5px;
+}
+.links {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+.links a {
+  color: #e7606e;
+  font-size: 11px;
+  text-decoration: none;
+}
+.links a:hover {
+  color: #ff9ba4;
+}
+@media (max-width: 760px) {
+  .page {
+    grid-template-columns: 1fr;
+  }
+  .intro {
+    padding: 50px 24px;
+  }
+  .intro h1 {
+    font-size: 34px;
+  }
+  .form {
+    padding: 45px 24px;
+  }
+}

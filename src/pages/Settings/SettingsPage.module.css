@@ -1,0 +1,79 @@
+.page {
+  padding: 34px;
+}
+.page > header p {
+  color: #d11729;
+  font-size: 9px;
+  letter-spacing: 1.3px;
+  font-weight: 800;
+}
+.page h1 {
+  font: 500 28px Georgia;
+  margin: 0;
+  color: #ffefd7;
+}
+.page > header span {
+  font-size: 12px;
+  color: #8f8983;
+  display: block;
+  margin-top: 6px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-top: 24px;
+}
+.grid article {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.grid h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 500 17px Georgia;
+  margin: 0;
+}
+.grid h2 svg {
+  color: #d11729;
+  width: 18px;
+}
+.grid label {
+  display: grid;
+  gap: 7px;
+  color: #9b948e;
+  font-size: 11px;
+}
+.grid p {
+  color: #9b948e;
+  font-size: 12px;
+}
+.grid select {
+  background: #111;
+  color: #ffefd7;
+  border: 1px solid #3b3031;
+  border-radius: 9px;
+  padding: 10px;
+}
+.toggle {
+  display: flex !important;
+  grid-template-columns: auto 1fr !important;
+  align-items: center;
+}
+.toggle input {
+  accent-color: #b70e1c;
+}
+.grid button {
+  align-self: flex-start;
+}
+@media (max-width: 760px) {
+  .page {
+    padding: 24px 17px;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

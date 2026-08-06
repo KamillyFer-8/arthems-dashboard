@@ -1,0 +1,15 @@
+node_modules
+dist
+coverage
+.npm-cache
+package-lock.json
+app
+build
+db
+drizzle
+examples
+worker
+tests
+.openai
+README.md
+next.config.ts

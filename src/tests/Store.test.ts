@@ -1,0 +1,2 @@
+import { useAppStore } from "../store/useAppStore";
+test("estado global gerencia tema, filtros e notificações",()=>{useAppStore.setState({theme:"dark",search:"",notifications:[]});useAppStore.getState().toggleTheme();useAppStore.getState().setSearch("Aurora");useAppStore.getState().notify("Salvo");expect(useAppStore.getState().theme).toBe("light");expect(useAppStore.getState().search).toBe("Aurora");expect(useAppStore.getState().notifications).toContain("Salvo")});
