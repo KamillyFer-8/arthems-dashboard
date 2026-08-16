@@ -119,34 +119,46 @@
 }
 .profile {
   display: flex;
-  gap: 9px;
+  gap: 12px;
   align-items: center;
   border-top: 1px solid #292626;
-  padding: 16px 5px 4px;
-  margin-top: 16px;
+  padding: 20px 8px 8px;
+  margin-top: 18px;
 }
 .profile > span,
 .user > span {
-  width: 33px;
-  height: 33px;
   display: grid;
   place-items: center;
   border-radius: 50%;
   background: #b70e1c;
   color: #ffefd7;
-  font-size: 10px;
   font-weight: 800;
+}
+.profile > span {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  font-size: 12px;
+}
+.user > span {
+  width: 33px;
+  height: 33px;
+  font-size: 10px;
 }
 .profile div {
   display: flex;
   flex-direction: column;
+  gap: 3px;
 }
 .profile strong {
-  font-size: 11px;
+  color: #ffefd7;
+  font-size: 14px;
+  line-height: 1.2;
 }
 .profile small {
-  font-size: 9px;
-  color: #817b76;
+  font-size: 11px;
+  color: #9b938e;
+  line-height: 1.2;
 }
 .content {
   margin-left: 250px;
