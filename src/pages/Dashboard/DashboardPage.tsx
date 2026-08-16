@@ -7,7 +7,6 @@ import {
   BarChart,
   CartesianGrid,
   Cell,
-  LabelList,
   Pie,
   PieChart,
   ResponsiveContainer,
@@ -85,11 +84,18 @@ function buildDashboardData(orders: Order[], products: Product[]) {
     },
     { name: "Esgotado", value: products.filter((product) => product.stock === 0).length },
   ];
-  const stockBySize = shirtSizes.map((name) => ({
-    name,
-    value: products.reduce((sum, product) => sum + product.stockBySize[name], 0),
-  }));
-  return { revenue, unitsSold, monthly, period, best, stock, stockBySize };
+  const replenishment = products
+    .flatMap((product) =>
+      shirtSizes.map((size) => ({
+        product: product.name,
+        size,
+        value: product.stockBySize[size],
+      })),
+    )
+    .filter((item) => item.value <= 2)
+    .sort((a, b) => a.value - b.value || a.product.localeCompare(b.product))
+    .slice(0, 6);
+  return { revenue, unitsSold, monthly, period, best, stock, replenishment };
 }
 
 const loadDashboard = async () => {
@@ -354,31 +360,22 @@ export function DashboardPage() {
             </ul>
           </div>
         </ChartCard>
-        <ChartCard title="Estoque por tamanho" subtitle="Quantidade disponível em cada grade">
-          <ResponsiveContainer>
-            <BarChart
-              data={charts?.stockBySize ?? []}
-              margin={{ top: 22, right: 12, left: -8, bottom: 0 }}
-            >
-              <defs>
-                <linearGradient id="sizeBar" x1="0" y1="1" x2="0" y2="0">
-                  <stop offset="0%" stopColor="#790713" />
-                  <stop offset="58%" stopColor="#cc1129" />
-                  <stop offset="100%" stopColor="#ff6c7c" />
-                </linearGradient>
-              </defs>
-              <CartesianGrid stroke="rgba(255,255,255,.06)" vertical={false} />
-              <XAxis dataKey="name" tick={axis} axisLine={false} tickLine={false} />
-              <YAxis allowDecimals={false} tick={axis} axisLine={false} tickLine={false} />
-              <Tooltip
-                contentStyle={chartTooltip}
-                formatter={(value) => [`${value} unidades`, "Disponível"]}
-              />
-              <Bar dataKey="value" fill="url(#sizeBar)" radius={[8, 8, 3, 3]}>
-                <LabelList dataKey="value" position="top" fill="#c9bbb6" fontSize={10} />
-              </Bar>
-            </BarChart>
-          </ResponsiveContainer>
+        <ChartCard title="Alertas de reposição" subtitle="Produto e tamanho com até 2 unidades">
+          <ul
+            className={styles.replenishment}
+            aria-label="Alertas de reposição por produto e tamanho"
+          >
+            {(charts?.replenishment ?? []).map((item) => (
+              <li key={`${item.product}-${item.size}`}>
+                <span className={styles.sizeBadge}>{item.size}</span>
+                <div>
+                  <strong>{item.product}</strong>
+                  <small>{item.value === 0 ? "Tamanho esgotado" : "Reposição prioritária"}</small>
+                </div>
+                <b data-empty={item.value === 0}>{item.value} un.</b>
+              </li>
+            ))}
+          </ul>
         </ChartCard>
       </div>
       <div className={styles.orders}>

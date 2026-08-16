@@ -88,6 +88,62 @@
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
+.replenishment {
+  height: 100%;
+  display: grid;
+  align-content: center;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.replenishment li {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 11px;
+  padding: 8px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.055);
+  border-radius: 11px;
+  background: linear-gradient(90deg, rgba(157, 10, 31, 0.12), rgba(255, 255, 255, 0.018));
+}
+.sizeBadge {
+  width: 36px;
+  height: 31px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(236, 54, 75, 0.28);
+  border-radius: 9px;
+  background: rgba(183, 14, 28, 0.15);
+  color: #ffb4bb;
+  font-size: 10px;
+  font-weight: 800;
+}
+.replenishment div {
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+.replenishment strong {
+  overflow: hidden;
+  color: #eadfd7;
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.replenishment small {
+  color: #8f8983;
+  font-size: 9px;
+}
+.replenishment b {
+  color: #e3b456;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.replenishment b[data-empty="true"] {
+  color: #f05a69;
+}
 .stockVisual {
   height: 100%;
   display: grid;
