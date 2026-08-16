@@ -27,14 +27,14 @@
   justify-content: center;
   gap: 0;
   min-height: 214px;
-  padding: 0 3px 18px;
+  padding: 0 3px 30px;
 }
 .brandSymbol {
   width: 108px;
   height: 152px;
   object-fit: contain;
   flex: 0 0 auto;
-  margin-bottom: 6px;
+  margin-bottom: 16px;
   transform: translateX(5px);
 }
 .brandWordmark {

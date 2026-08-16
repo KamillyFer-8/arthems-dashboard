@@ -63,7 +63,7 @@ const stats = {
   customers: [
     ["Clientes ativos", "1.284"],
     ["Recorrentes", "42%"],
-    ["LTV médio", "R$ 742"],
+    ["LTV médio", "R$ 710"],
   ],
   inventory: [
     ["Unidades", "220"],

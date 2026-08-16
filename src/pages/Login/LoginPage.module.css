@@ -28,7 +28,7 @@
   height: 268px;
   object-fit: contain;
   flex: 0 0 auto;
-  margin-bottom: 8px;
+  margin-bottom: 16px;
   transform: translateX(10px);
 }
 .brandLockup img:last-child {
@@ -130,7 +130,7 @@
   .brandLockup img:first-child {
     width: 150px;
     height: 210px;
-    margin-bottom: 6px;
+    margin-bottom: 12px;
     transform: translateX(8px);
   }
   .brandLockup img:last-child {

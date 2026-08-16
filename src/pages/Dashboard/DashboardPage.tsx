@@ -101,14 +101,14 @@ export function DashboardPage() {
         <StatCard
           icon={<TrendingUp />}
           label="Receita do mês"
-          value="R$ 48.290"
+          value="R$ 58.952"
           note="+12,5% vs. julho"
         />
         <StatCard icon={<ClipboardList />} label="Pedidos" value="384" note="29 novos hoje" />
         <StatCard
           icon={<ShoppingBag />}
           label="Ticket médio"
-          value="R$ 125,75"
+          value="R$ 153,52"
           note="+3,1% no período"
         />
         <StatCard
