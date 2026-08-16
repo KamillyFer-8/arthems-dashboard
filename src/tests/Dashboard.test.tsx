@@ -13,4 +13,11 @@ test("dashboard renderiza métricas calculadas e todos os gráficos", async () =
   expect(screen.getByText("R$ 154,38")).toBeInTheDocument();
   expect(screen.getByLabelText("Resumo do estoque")).toHaveTextContent("207 un. · 94%");
   expect(screen.getByLabelText("Resumo do estoque")).toHaveTextContent("13 un. · 6%");
+  expect(screen.getByText(/Abril a agosto · total R\$ 3\.550,70/)).toBeInTheDocument();
+  expect(screen.getByLabelText("Resumo de vendas por categoria")).toHaveTextContent(
+    "Coleção OficialR$ 2.350,40 · 66%",
+  );
+  expect(screen.getByLabelText("Resumo de vendas por categoria")).toHaveTextContent(
+    "PremiumR$ 1.053,40 · 30%",
+  );
 });
