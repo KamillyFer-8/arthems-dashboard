@@ -55,7 +55,7 @@ function Sidebar({ close }: { close?: () => void }) {
         </NavLink>
       </nav>
       <div className={styles.promo}>
-        <Gift size={18} />
+        <Gift size={22} />
         <strong>ARTHEMS Pro</strong>
         <p>Relatórios e recursos avançados para sua marca.</p>
         <NavLink to="/planos" onClick={close} className={styles.planLink}>
