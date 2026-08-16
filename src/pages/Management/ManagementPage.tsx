@@ -18,7 +18,7 @@ import { customersService } from "../../services/customers.service";
 import { ordersService } from "../../services/orders.service";
 import { productsService } from "../../services/products.service";
 import { useAppStore } from "../../store/useAppStore";
-import type { Order, Status } from "../../types";
+import type { Order, ShirtSize, Status } from "../../types";
 import styles from "./ManagementPage.module.css";
 
 type PageType = "products" | "orders" | "customers" | "inventory" | "coupons";
@@ -42,8 +42,19 @@ interface Row {
   since?: string;
   history?: Order[];
   size?: Order["size"];
-  sizes?: string[];
+  sizes?: ShirtSize[];
+  stockBySize?: Record<ShirtSize, number>;
 }
+const shirtSizes: ShirtSize[] = ["PP", "P", "M", "G", "GG", "G1", "G2"];
+const emptySizeStock = (): Record<ShirtSize, string> => ({
+  PP: "0",
+  P: "0",
+  M: "0",
+  G: "0",
+  GG: "0",
+  G1: "0",
+  G2: "0",
+});
 const copy = {
   products: ["Produtos", "Gerencie seu catálogo, preços e disponibilidade."],
   orders: ["Pedidos", "Acompanhe pagamentos, status e entregas."],
@@ -111,6 +122,7 @@ async function loadRows(type: PageType): Promise<Row[]> {
       imageBack: p.imageBack,
       color: p.color,
       sizes: p.sizes,
+      stockBySize: p.stockBySize,
     }));
   if (type === "orders")
     return (await ordersService.list()).map((o) => ({
@@ -163,7 +175,7 @@ export function ManagementPage({ type }: { type: PageType }) {
   const [editing, setEditing] = useState<Row | null>(null);
   const [name, setName] = useState("");
   const [price, setPrice] = useState("");
-  const [stock, setStock] = useState("");
+  const [stockBySize, setStockBySize] = useState<Record<ShirtSize, string>>(emptySizeStock);
   const [orderStatus, setOrderStatus] = useState<Status>("Processando");
   const refresh = useCallback(async () => {
     setLoading(true);
@@ -192,17 +204,26 @@ export function ManagementPage({ type }: { type: PageType }) {
     setEditing(row ?? null);
     setName(row?.primary ?? "");
     setPrice(row?.price?.toString() ?? "");
-    setStock(row?.stock?.toString() ?? "");
+    setStockBySize(
+      Object.fromEntries(
+        shirtSizes.map((size) => [size, String(row?.stockBySize?.[size] ?? 0)]),
+      ) as Record<ShirtSize, string>,
+    );
     setOrderStatus((row?.status as Status) ?? "Processando");
     setModal(true);
   };
   const save = async () => {
+    const parsedStockBySize = Object.fromEntries(
+      shirtSizes.map((size) => [size, Math.max(0, Number(stockBySize[size]) || 0)]),
+    ) as Record<ShirtSize, number>;
+    const totalStock = Object.values(parsedStockBySize).reduce((sum, value) => sum + value, 0);
     if (type === "products") {
       if (editing)
         await productsService.update(Number(editing.id), {
           name,
           price: Number(price),
-          stock: Number(stock),
+          stock: totalStock,
+          stockBySize: parsedStockBySize,
         });
       else
         await productsService.create({
@@ -210,17 +231,21 @@ export function ManagementPage({ type }: { type: PageType }) {
           sku: `ART-${Date.now().toString().slice(-3)}`,
           category: "Essential",
           price: Number(price),
-          stock: Number(stock),
+          stock: totalStock,
           status: "Ativo",
           imageFront: "/products/drop-20.png",
           imageBack: "/products/drop-19.png",
           color: "Off-white",
           sizes: ["PP", "P", "M", "G", "GG", "G1", "G2"],
+          stockBySize: parsedStockBySize,
         });
     } else if (type === "orders" && editing)
       await ordersService.updateStatus(String(editing.id), orderStatus);
     else if (type === "inventory" && editing)
-      await productsService.update(Number(editing.id), { stock: Number(stock) });
+      await productsService.update(Number(editing.id), {
+        stock: totalStock,
+        stockBySize: parsedStockBySize,
+      });
     else if (type === "customers" && !editing) await customersService.create(name);
     else if (type === "coupons") {
       if (editing) await couponsService.toggle(Number(editing.id), editing.status !== "Ativo");
@@ -505,15 +530,34 @@ export function ManagementPage({ type }: { type: PageType }) {
             </label>
           )}
           {(type === "products" || type === "inventory") && (
-            <label>
-              Quantidade
-              <Input
-                aria-label="Quantidade"
-                type="number"
-                value={stock}
-                onChange={(event) => setStock(event.target.value)}
-              />
-            </label>
+            <fieldset className={styles.sizeStock}>
+              <legend>Estoque por tamanho</legend>
+              <div className={styles.sizeGrid}>
+                {shirtSizes.map((size) => (
+                  <label key={size}>
+                    <span>{size}</span>
+                    <Input
+                      aria-label={`Quantidade tamanho ${size}`}
+                      type="number"
+                      min="0"
+                      value={stockBySize[size]}
+                      onChange={(event) =>
+                        setStockBySize((current) => ({
+                          ...current,
+                          [size]: event.target.value,
+                        }))
+                      }
+                    />
+                  </label>
+                ))}
+              </div>
+              <p>
+                Total em estoque:{" "}
+                <strong>
+                  {Object.values(stockBySize).reduce((sum, value) => sum + (Number(value) || 0), 0)}
+                </strong>
+              </p>
+            </fieldset>
           )}
         </div>
       </Modal>

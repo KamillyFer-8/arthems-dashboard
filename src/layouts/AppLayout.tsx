@@ -28,7 +28,6 @@ function Sidebar({ close }: { close?: () => void }) {
   return (
     <aside className={styles.sidebar} data-testid="sidebar">
       <div className={styles.brand}>
-        <img className={styles.brandSymbol} src="/brand/arthems-symbol.webp" alt="" />
         <img className={styles.brandWordmark} src="/brand/arthems-wordmark.webp" alt="ARTHEMS" />
       </div>
       <nav aria-label="Navegação principal">

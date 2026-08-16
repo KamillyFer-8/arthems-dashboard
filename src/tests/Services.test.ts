@@ -13,6 +13,7 @@ test("CRUD de produtos utiliza a camada de serviços Axios", async () => {
     imageBack: "/products/drop-19.webp",
     color: "Preto",
     sizes: ["M"],
+    stockBySize: { PP: 0, P: 0, M: 5, G: 0, GG: 0, G1: 0, G2: 0 },
   });
   expect((await productsService.list()).some((item) => item.id === created.id)).toBe(true);
 

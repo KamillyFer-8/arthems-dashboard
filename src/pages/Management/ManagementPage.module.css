@@ -292,11 +292,54 @@
   color: #cfc3bd;
   line-height: 1.6;
 }
+.sizeStock {
+  min-width: 0;
+  margin: 0;
+  padding: 14px;
+  border: 1px solid #482329;
+  border-radius: 12px;
+  background: #0d090a;
+}
+.sizeStock legend {
+  padding: 0 7px;
+  color: #ffefd7;
+  font-size: 13px;
+  font-weight: 700;
+}
+.sizeGrid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(56px, 1fr));
+  gap: 8px;
+}
+.sizeGrid label {
+  gap: 7px;
+  text-align: center;
+}
+.sizeGrid label > span {
+  color: #d9cec7;
+  font-weight: 800;
+}
+.sizeGrid input {
+  padding-inline: 8px;
+  text-align: center;
+}
+.sizeStock p {
+  margin: 12px 0 0;
+  color: #9b918b;
+  font-size: 12px;
+  text-align: right;
+}
+.sizeStock p strong {
+  color: #ffefd7;
+}
 @media (max-width: 520px) {
   .details dl {
     grid-template-columns: 1fr;
   }
   .historyItem {
     grid-template-columns: 1fr;
+  }
+  .sizeGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

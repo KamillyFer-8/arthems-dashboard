@@ -40,6 +40,15 @@ test("cliente possui informações e histórico", async () => {
   expect(screen.getAllByText(/Tam\./)).toHaveLength(8);
 });
 
+test("estoque permite editar quantidades por tamanho", async () => {
+  render(<ManagementPage type="inventory" />);
+  await screen.findByText("Camiseta Artemis Washed");
+  await userEvent.click(screen.getByRole("button", { name: /editar Camiseta Artemis Washed/i }));
+  expect(await screen.findByLabelText("Quantidade tamanho PP")).toBeInTheDocument();
+  expect(screen.getByLabelText("Quantidade tamanho G2")).toBeInTheDocument();
+  expect(screen.getByText(/Total em estoque:/)).toBeInTheDocument();
+});
+
 test("Snackbar apresenta notificações globais", () => {
   useAppStore.setState({
     user: { name: "Kamilly Araújo", email: "admin@arthems.com", role: "Admin", initials: "KM" },

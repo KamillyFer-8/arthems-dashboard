@@ -1,6 +1,6 @@
 ﻿import type { Coupon, Customer, Order, Product } from "../types";
 
-export let products: Product[] = [
+const baseProducts: Array<Omit<Product, "stockBySize">> = [
   {
     id: 1,
     name: "Camiseta Artemis Washed",
@@ -171,8 +171,25 @@ export let products: Product[] = [
     sizes: ["P", "M", "G", "GG"],
   },
 ];
-const availableShirtSizes = ["PP", "P", "M", "G", "GG", "G1", "G2"];
-products = products.map((product) => ({ ...product, sizes: [...availableShirtSizes] }));
+const availableShirtSizes = ["PP", "P", "M", "G", "GG", "G1", "G2"] as const;
+const distributeStock = (total: number): Product["stockBySize"] => {
+  const stockBySize: Product["stockBySize"] = {
+    PP: Math.floor(total * 0.08),
+    P: Math.floor(total * 0.16),
+    M: Math.floor(total * 0.25),
+    G: Math.floor(total * 0.23),
+    GG: Math.floor(total * 0.15),
+    G1: Math.floor(total * 0.08),
+    G2: 0,
+  };
+  stockBySize.G2 = total - Object.values(stockBySize).reduce((sum, value) => sum + value, 0);
+  return stockBySize;
+};
+export let products: Product[] = baseProducts.map((product) => ({
+  ...product,
+  sizes: [...availableShirtSizes],
+  stockBySize: distributeStock(product.stock),
+}));
 export const replaceProducts = (value: Product[]) => {
   products = value;
 };

@@ -8,6 +8,7 @@ export type Status =
   | "Processando"
   | "Cancelado"
   | "Expirado";
+export type ShirtSize = "PP" | "P" | "M" | "G" | "GG" | "G1" | "G2";
 export interface Product {
   id: number;
   name: string;
@@ -19,7 +20,8 @@ export interface Product {
   imageFront: string;
   imageBack: string;
   color: string;
-  sizes: string[];
+  sizes: ShirtSize[];
+  stockBySize: Record<ShirtSize, number>;
 }
 export interface Order {
   id: string;
@@ -31,7 +33,7 @@ export interface Order {
   payment: string;
   address: string;
   items: number;
-  size: "PP" | "P" | "M" | "G" | "GG" | "G1" | "G2";
+  size: ShirtSize;
 }
 export interface Customer {
   id: number;
