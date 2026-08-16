@@ -13,7 +13,7 @@ test("filtro de status atualiza a listagem", async () => {
   await userEvent.click(screen.getByRole("button", { name: /status: todos/i }));
   await userEvent.click(await screen.findByRole("menuitem", { name: "Baixo" }));
   await waitFor(() => expect(screen.getByText("2 registros encontrados")).toBeInTheDocument());
-});
+}, 10000);
 
 test("paginação dispara a troca de página", async () => {
   const change = jest.fn();

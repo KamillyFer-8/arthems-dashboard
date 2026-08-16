@@ -29,13 +29,22 @@
   border-color: #b70e1c;
 }
 .card {
-  background: linear-gradient(145deg, #160d10c7, #080708d9);
-  border: 1px solid #7d263547;
-  border-radius: 14px;
+  position: relative;
+  background:
+    linear-gradient(
+      145deg,
+      rgba(48, 14, 21, 0.44),
+      rgba(10, 7, 9, 0.76) 48%,
+      rgba(20, 8, 12, 0.62)
+    ),
+    radial-gradient(circle at 12% 0%, rgba(217, 23, 48, 0.13), transparent 42%);
+  border: 1px solid rgba(151, 37, 55, 0.34);
+  border-radius: 18px;
   box-shadow:
-    inset 0 1px #ffffff0a,
-    0 18px 48px #0006;
-  backdrop-filter: blur(18px) saturate(125%);
+    inset 0 1px rgba(255, 255, 255, 0.07),
+    inset 0 -1px rgba(148, 10, 31, 0.1),
+    0 22px 60px rgba(0, 0, 0, 0.34);
+  backdrop-filter: blur(24px) saturate(145%);
 }
 .statCard {
   display: flex;
@@ -49,8 +58,10 @@
   width: 39px;
   height: 39px;
   border-radius: 10px;
-  background: #260e12;
-  color: #d11729;
+  background: linear-gradient(145deg, rgba(209, 23, 41, 0.26), rgba(75, 8, 19, 0.34));
+  border: 1px solid rgba(222, 45, 65, 0.16);
+  color: #f04459;
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.07);
 }
 .statCard p,
 .statCard small {
@@ -69,10 +80,38 @@
 }
 .chartCard {
   min-width: 0;
+  overflow: hidden;
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+.chartCard::before {
+  content: "";
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  top: -120px;
+  right: -70px;
+  border-radius: 50%;
+  background: rgba(226, 24, 52, 0.12);
+  filter: blur(28px);
+  pointer-events: none;
+}
+.chartCard:hover {
+  transform: translateY(-2px);
+  border-color: rgba(211, 37, 62, 0.5);
+  box-shadow:
+    inset 0 1px rgba(255, 255, 255, 0.08),
+    0 26px 68px rgba(0, 0, 0, 0.42),
+    0 0 32px rgba(151, 9, 30, 0.08);
 }
 .chartCard header {
-  padding: 17px 19px;
-  border-bottom: 1px solid #292526;
+  position: relative;
+  z-index: 1;
+  padding: 18px 20px 15px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.018), transparent);
 }
 .chartCard h3 {
   margin: 0;
@@ -87,8 +126,10 @@
   font-size: 10px;
 }
 .chartBody {
-  height: 220px;
-  padding: 14px;
+  position: relative;
+  z-index: 1;
+  height: 250px;
+  padding: 18px 18px 14px;
 }
 .badge {
   display: inline-flex;

@@ -1,3 +1,14 @@
-import { render,screen } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import { DashboardPage } from "../pages/Dashboard/DashboardPage";
-test("dashboard renderiza cards e todos os gráficos",()=>{render(<DashboardPage/>);expect(screen.getByText("Receita do mês")).toBeInTheDocument();expect(screen.getByText("Receita mensal")).toBeInTheDocument();expect(screen.getByText("Pedidos por período")).toBeInTheDocument();expect(screen.getByText("Produtos mais vendidos")).toBeInTheDocument();expect(screen.getByText("Vendas por categoria")).toBeInTheDocument()});
+
+test("dashboard renderiza métricas calculadas e todos os gráficos", async () => {
+  render(<DashboardPage />);
+  expect(screen.getByText("Receita registrada")).toBeInTheDocument();
+  expect(screen.getByText("Receita mensal")).toBeInTheDocument();
+  expect(screen.getByText("Pedidos por período")).toBeInTheDocument();
+  expect(screen.getByText("Produtos mais vendidos")).toBeInTheDocument();
+  expect(screen.getByText("Vendas por categoria")).toBeInTheDocument();
+  expect(await screen.findByText("R$ 3.550,70")).toBeInTheDocument();
+  expect(screen.getAllByText("23")).toHaveLength(2);
+  expect(screen.getByText("R$ 154,38")).toBeInTheDocument();
+});
