@@ -19,11 +19,12 @@ import { Badge, ChartCard, Loading, StatCard, Table } from "../../components/ui"
 import { useAsync } from "../../hooks/useAsync";
 import { ordersService } from "../../services/orders.service";
 import { productsService } from "../../services/products.service";
-import type { Order, Product } from "../../types";
+import type { Order, Product, ShirtSize } from "../../types";
 import styles from "./DashboardPage.module.css";
 
 const monthNames = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago"];
 const weekDays = ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"];
+const shirtSizes: ShirtSize[] = ["PP", "P", "M", "G", "GG", "G1", "G2"];
 const chartTooltip = {
   background: "rgba(16, 8, 11, 0.92)",
   border: "1px solid rgba(209, 23, 41, 0.38)",
@@ -84,17 +85,11 @@ function buildDashboardData(orders: Order[], products: Product[]) {
     },
     { name: "Esgotado", value: products.filter((product) => product.stock === 0).length },
   ];
-  const revenueByCategory = products.reduce<Record<string, number>>((result, product) => {
-    const productRevenue = orders
-      .filter((order) => order.product === product.name)
-      .reduce((sum, order) => sum + order.total, 0);
-    result[product.category] = (result[product.category] ?? 0) + productRevenue;
-    return result;
-  }, {});
-  const categories = Object.entries(revenueByCategory)
-    .filter(([, value]) => value > 0)
-    .map(([name, value]) => ({ name, value }));
-  return { revenue, unitsSold, monthly, period, best, stock, categories };
+  const stockBySize = shirtSizes.map((name) => ({
+    name,
+    value: products.reduce((sum, product) => sum + product.stockBySize[name], 0),
+  }));
+  return { revenue, unitsSold, monthly, period, best, stock, stockBySize };
 }
 
 const loadDashboard = async () => {
@@ -130,7 +125,6 @@ export function DashboardPage() {
   const orderCount = orders.length;
   const ticket = orderCount ? (charts?.revenue ?? 0) / orderCount : 0;
   const stockTotal = charts?.stock.reduce((sum, item) => sum + item.value, 0) ?? 0;
-  const categoryTotal = charts?.categories.reduce((sum, item) => sum + item.value, 0) ?? 0;
   return (
     <section className={styles.page}>
       <header className={styles.welcome}>
@@ -354,69 +348,31 @@ export function DashboardPage() {
             </ul>
           </div>
         </ChartCard>
-        <ChartCard title="Vendas por categoria" subtitle="Participação real no faturamento">
-          <div className={styles.stockVisual}>
-            <div className={styles.stockDonut}>
-              <ResponsiveContainer>
-                <PieChart>
-                  <defs>
-                    <linearGradient id="categoryA" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0%" stopColor="#ff596b" />
-                      <stop offset="100%" stopColor="#980719" />
-                    </linearGradient>
-                    <linearGradient id="categoryB" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0%" stopColor="#ff8a95" />
-                      <stop offset="100%" stopColor="#b91835" />
-                    </linearGradient>
-                    <linearGradient id="categoryC" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0%" stopColor="#f3ce78" />
-                      <stop offset="100%" stopColor="#a96a20" />
-                    </linearGradient>
-                  </defs>
-                  <Pie
-                    data={charts?.categories ?? []}
-                    dataKey="value"
-                    nameKey="name"
-                    outerRadius={82}
-                    innerRadius={54}
-                    paddingAngle={3}
-                    stroke="rgba(255,255,255,.28)"
-                  >
-                    {["url(#categoryA)", "url(#categoryB)", "url(#categoryC)"].map((fill) => (
-                      <Cell key={fill} fill={fill} />
-                    ))}
-                  </Pie>
-                  <text x="50%" y="46%" textAnchor="middle" className={styles.categoryTotal}>
-                    {money(categoryTotal)}
-                  </text>
-                  <text x="50%" y="57%" textAnchor="middle" className={styles.stockUnit}>
-                    faturamento
-                  </text>
-                  <Tooltip
-                    contentStyle={chartTooltip}
-                    formatter={(value) => money(Number(value))}
-                  />
-                </PieChart>
-              </ResponsiveContainer>
-            </div>
-            <ul
-              className={`${styles.stockLegend} ${styles.categoryLegend}`}
-              aria-label="Resumo de vendas por categoria"
+        <ChartCard title="Estoque por tamanho" subtitle="Quantidade disponível em cada grade">
+          <ResponsiveContainer>
+            <BarChart
+              data={charts?.stockBySize ?? []}
+              margin={{ top: 22, right: 12, left: -8, bottom: 0 }}
             >
-              {(charts?.categories ?? []).map((item, index) => (
-                <li key={item.name}>
-                  <i data-tone={index} />
-                  <span>
-                    <strong>{item.name}</strong>
-                    <small>
-                      {money(item.value)} ·{" "}
-                      {categoryTotal ? Math.round((item.value / categoryTotal) * 100) : 0}%
-                    </small>
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
+              <defs>
+                <linearGradient id="sizeBar" x1="0" y1="1" x2="0" y2="0">
+                  <stop offset="0%" stopColor="#790713" />
+                  <stop offset="58%" stopColor="#cc1129" />
+                  <stop offset="100%" stopColor="#ff6c7c" />
+                </linearGradient>
+              </defs>
+              <CartesianGrid stroke="rgba(255,255,255,.06)" vertical={false} />
+              <XAxis dataKey="name" tick={axis} axisLine={false} tickLine={false} />
+              <YAxis allowDecimals={false} tick={axis} axisLine={false} tickLine={false} />
+              <Tooltip
+                contentStyle={chartTooltip}
+                formatter={(value) => [`${value} unidades`, "Disponível"]}
+              />
+              <Bar dataKey="value" fill="url(#sizeBar)" radius={[8, 8, 3, 3]}>
+                <LabelList dataKey="value" position="top" fill="#c9bbb6" fontSize={10} />
+              </Bar>
+            </BarChart>
+          </ResponsiveContainer>
         </ChartCard>
       </div>
       <div className={styles.orders}>

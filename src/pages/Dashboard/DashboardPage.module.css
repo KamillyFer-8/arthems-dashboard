@@ -67,13 +67,6 @@
   font-size: 22px;
   font-weight: 800;
 }
-.categoryTotal {
-  fill: #ffefd7;
-  font-family: "Lato", Arial, sans-serif;
-  font-size: 11px;
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
-}
 .stockUnit {
   fill: #8f8983;
   font-family: "Lato", Arial, sans-serif;
@@ -103,15 +96,6 @@
 }
 .stockLegend i[data-tone="2"] {
   background: linear-gradient(#776f75, #302b30);
-}
-.categoryLegend i[data-tone="0"] {
-  background: linear-gradient(#ff596b, #980719);
-}
-.categoryLegend i[data-tone="1"] {
-  background: linear-gradient(#ff8a95, #b91835);
-}
-.categoryLegend i[data-tone="2"] {
-  background: linear-gradient(#f3ce78, #a96a20);
 }
 .stockLegend span {
   display: grid;
