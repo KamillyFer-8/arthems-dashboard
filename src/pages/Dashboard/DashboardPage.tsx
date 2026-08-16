@@ -172,51 +172,57 @@ export function DashboardPage() {
           title="Receita mensal"
           subtitle={`Abril a agosto · total ${money(charts?.revenue ?? 0)}`}
         >
-          <ResponsiveContainer>
-            <AreaChart
-              data={charts?.monthly ?? []}
-              margin={{ top: 10, right: 10, left: 8, bottom: 0 }}
-            >
-              <defs>
-                <linearGradient id="revenueLine" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stopColor="#7b0715" />
-                  <stop offset="52%" stopColor="#db1730" />
-                  <stop offset="100%" stopColor="#ff6b7b" />
-                </linearGradient>
-                <linearGradient id="revenueArea" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#e31b36" stopOpacity="0.48" />
-                  <stop offset="100%" stopColor="#5d0712" stopOpacity="0.02" />
-                </linearGradient>
-              </defs>
-              <CartesianGrid stroke="rgba(255,255,255,.07)" vertical={false} />
-              <XAxis dataKey="name" tick={axis} axisLine={false} tickLine={false} />
-              <YAxis
-                tick={axis}
-                axisLine={false}
-                tickLine={false}
-                tickFormatter={(value) => `R$ ${Number(value).toLocaleString("pt-BR")}`}
-              />
-              <Tooltip contentStyle={chartTooltip} formatter={(value) => money(Number(value))} />
-              <Area
-                type="monotone"
-                dataKey="value"
-                stroke="url(#revenueLine)"
-                strokeWidth={3}
-                fill="url(#revenueArea)"
-                activeDot={{ r: 5, fill: "#ff8b97", stroke: "#fff1e3" }}
-              >
-                <LabelList
-                  dataKey="value"
-                  position="top"
-                  fill="#c9bbb6"
-                  fontSize={9}
-                  formatter={(value: unknown) =>
-                    money(Number(value)).replace("R$ ", "R$ ").replace(",00", "")
-                  }
-                />
-              </Area>
-            </AreaChart>
-          </ResponsiveContainer>
+          <div className={styles.revenueVisual}>
+            <div className={styles.revenueChart}>
+              <ResponsiveContainer>
+                <AreaChart
+                  data={charts?.monthly ?? []}
+                  margin={{ top: 10, right: 24, left: 8, bottom: 0 }}
+                >
+                  <defs>
+                    <linearGradient id="revenueLine" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0%" stopColor="#7b0715" />
+                      <stop offset="52%" stopColor="#db1730" />
+                      <stop offset="100%" stopColor="#ff6b7b" />
+                    </linearGradient>
+                    <linearGradient id="revenueArea" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor="#e31b36" stopOpacity="0.48" />
+                      <stop offset="100%" stopColor="#5d0712" stopOpacity="0.02" />
+                    </linearGradient>
+                  </defs>
+                  <CartesianGrid stroke="rgba(255,255,255,.07)" vertical={false} />
+                  <XAxis dataKey="name" tick={axis} axisLine={false} tickLine={false} />
+                  <YAxis
+                    tick={axis}
+                    axisLine={false}
+                    tickLine={false}
+                    tickFormatter={(value) => `R$ ${Number(value).toLocaleString("pt-BR")}`}
+                  />
+                  <Tooltip
+                    contentStyle={chartTooltip}
+                    formatter={(value) => money(Number(value))}
+                  />
+                  <Area
+                    type="monotone"
+                    dataKey="value"
+                    stroke="url(#revenueLine)"
+                    strokeWidth={3}
+                    fill="url(#revenueArea)"
+                    dot={{ r: 3, fill: "#ef3d55", stroke: "#ffb0b7", strokeWidth: 1 }}
+                    activeDot={{ r: 5, fill: "#ff8b97", stroke: "#fff1e3" }}
+                  />
+                </AreaChart>
+              </ResponsiveContainer>
+            </div>
+            <ul className={styles.revenueValues} aria-label="Receita por mês">
+              {(charts?.monthly ?? []).map((month) => (
+                <li key={month.name}>
+                  <span>{month.name}</span>
+                  <strong>{money(month.value)}</strong>
+                </li>
+              ))}
+            </ul>
+          </div>
         </ChartCard>
         <ChartCard title="Pedidos por período" subtitle="Pedidos reais de agosto por dia da semana">
           <ResponsiveContainer>

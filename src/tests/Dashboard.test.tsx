@@ -15,4 +15,5 @@ test("dashboard renderiza métricas calculadas e todos os gráficos", async () =
   expect(screen.getByLabelText("Resumo do estoque")).toHaveTextContent("207 un. · 94%");
   expect(screen.getByLabelText("Resumo do estoque")).toHaveTextContent("13 un. · 6%");
   expect(screen.getByText(/Abril a agosto · total R\$ 3\.550,70/)).toBeInTheDocument();
+  expect(screen.getByLabelText("Receita por mês")).toHaveTextContent("AgoR$ 1.157,30");
 });

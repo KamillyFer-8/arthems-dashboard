@@ -49,6 +49,45 @@
 .charts > *:first-child {
   grid-column: 1/-1;
 }
+.revenueVisual {
+  height: 100%;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 8px;
+}
+.revenueChart {
+  min-width: 0;
+  min-height: 0;
+}
+.revenueValues {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.025);
+  list-style: none;
+}
+.revenueValues li {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+  text-align: center;
+}
+.revenueValues span {
+  color: #8f8983;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.revenueValues strong {
+  color: #eadfd7;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
 .stockVisual {
   height: 100%;
   display: grid;
@@ -156,6 +195,9 @@
   .stockLegend {
     grid-template-columns: repeat(3, 1fr);
   }
+  .revenueValues {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 @media (max-width: 420px) {
   .stats {
@@ -163,5 +205,8 @@
   }
   .stockLegend {
     grid-template-columns: 1fr;
+  }
+  .revenueValues {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
