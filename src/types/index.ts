@@ -31,6 +31,7 @@ export interface Order {
   payment: string;
   address: string;
   items: number;
+  size: "PP" | "P" | "M" | "G" | "GG" | "G1" | "G2";
 }
 export interface Customer {
   id: number;

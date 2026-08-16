@@ -28,6 +28,7 @@ test("pedido possui visualização detalhada", async () => {
   await userEvent.click(screen.getByRole("button", { name: /visualizar #ART-1048/i }));
   expect(await screen.findByTestId("order-details")).toHaveTextContent("Cartão de crédito");
   expect(screen.getByText(/Rua das Acácias/)).toBeInTheDocument();
+  expect(screen.getByTestId("order-details")).toHaveTextContent("Tamanho");
 });
 
 test("cliente possui informações e histórico", async () => {
@@ -36,6 +37,7 @@ test("cliente possui informações e histórico", async () => {
   await userEvent.click(screen.getByRole("button", { name: /visualizar Marina Costa/i }));
   expect(await screen.findByTestId("customer-details")).toHaveTextContent("Histórico de pedidos");
   expect(screen.getByText("ART-1048")).toBeInTheDocument();
+  expect(screen.getAllByText(/Tam\./)).toHaveLength(8);
 });
 
 test("Snackbar apresenta notificações globais", () => {

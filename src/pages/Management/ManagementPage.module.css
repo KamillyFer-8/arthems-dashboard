@@ -284,6 +284,14 @@
   padding: 10px 0;
   border-bottom: 1px solid #352126;
 }
+.sizeList {
+  margin: 0;
+  padding: 12px;
+  border: 1px solid #482329;
+  border-radius: 10px;
+  color: #cfc3bd;
+  line-height: 1.6;
+}
 @media (max-width: 520px) {
   .details dl {
     grid-template-columns: 1fr;

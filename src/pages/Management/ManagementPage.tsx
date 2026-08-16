@@ -41,6 +41,8 @@ interface Row {
   phone?: string;
   since?: string;
   history?: Order[];
+  size?: Order["size"];
+  sizes?: string[];
 }
 const copy = {
   products: ["Produtos", "Gerencie seu catálogo, preços e disponibilidade."],
@@ -108,6 +110,7 @@ async function loadRows(type: PageType): Promise<Row[]> {
       imageFront: p.imageFront,
       imageBack: p.imageBack,
       color: p.color,
+      sizes: p.sizes,
     }));
   if (type === "orders")
     return (await ordersService.list()).map((o) => ({
@@ -121,6 +124,7 @@ async function loadRows(type: PageType): Promise<Row[]> {
       payment: o.payment,
       address: o.address,
       items: o.items,
+      size: o.size,
     }));
   if (type === "customers") {
     const [customers, orders] = await Promise.all([customersService.list(), ordersService.list()]);
@@ -211,7 +215,7 @@ export function ManagementPage({ type }: { type: PageType }) {
           imageFront: "/products/drop-20.png",
           imageBack: "/products/drop-19.png",
           color: "Off-white",
-          sizes: ["P", "M", "G", "GG"],
+          sizes: ["PP", "P", "M", "G", "GG", "G1", "G2"],
         });
     } else if (type === "orders" && editing)
       await ordersService.updateStatus(String(editing.id), orderStatus);
@@ -314,6 +318,7 @@ export function ManagementPage({ type }: { type: PageType }) {
               <small>
                 {product.color} · {product.value}
               </small>
+              <small>Tamanhos: {product.sizes?.join(" · ")}</small>
             </button>
           ))}
         </section>
@@ -376,16 +381,21 @@ export function ManagementPage({ type }: { type: PageType }) {
       >
         <div className={styles.form}>
           {editing?.imageFront && (
-            <div className={styles.productViews}>
-              <figure>
-                <img src={editing.imageFront} alt={`Frente da ${editing.primary}`} />
-                <figcaption>Frente</figcaption>
-              </figure>
-              <figure>
-                <img src={editing.imageBack} alt={`Costas da ${editing.primary}`} />
-                <figcaption>Costas</figcaption>
-              </figure>
-            </div>
+            <>
+              <div className={styles.productViews}>
+                <figure>
+                  <img src={editing.imageFront} alt={`Frente da ${editing.primary}`} />
+                  <figcaption>Frente</figcaption>
+                </figure>
+                <figure>
+                  <img src={editing.imageBack} alt={`Costas da ${editing.primary}`} />
+                  <figcaption>Costas</figcaption>
+                </figure>
+              </div>
+              <p className={styles.sizeList}>
+                <strong>Tamanhos disponíveis:</strong> {editing.sizes?.join(" · ")}
+              </p>
+            </>
           )}
           {type === "orders" && editing ? (
             <div className={styles.details} data-testid="order-details">
@@ -397,6 +407,10 @@ export function ManagementPage({ type }: { type: PageType }) {
                 <div>
                   <dt>Produto</dt>
                   <dd>{editing.detail}</dd>
+                </div>
+                <div>
+                  <dt>Tamanho</dt>
+                  <dd>{editing.size}</dd>
                 </div>
                 <div>
                   <dt>Data</dt>
@@ -457,7 +471,9 @@ export function ManagementPage({ type }: { type: PageType }) {
                 editing.history.map((order) => (
                   <article className={styles.historyItem} key={order.id}>
                     <strong>{order.id}</strong>
-                    <span>{order.product}</span>
+                    <span>
+                      {order.product} · Tam. {order.size}
+                    </span>
                     <Badge tone={badgeTone(order.status)}>{order.status}</Badge>
                   </article>
                 ))
