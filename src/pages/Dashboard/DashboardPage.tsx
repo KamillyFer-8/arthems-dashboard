@@ -94,7 +94,7 @@ function buildDashboardData(orders: Order[], products: Product[]) {
     )
     .filter((item) => item.value <= 2)
     .sort((a, b) => a.value - b.value || a.product.localeCompare(b.product))
-    .slice(0, 6);
+    .slice(0, 4);
   return { revenue, unitsSold, monthly, period, best, stock, replenishment };
 }
 
@@ -360,7 +360,10 @@ export function DashboardPage() {
             </ul>
           </div>
         </ChartCard>
-        <ChartCard title="Alertas de reposição" subtitle="Produto e tamanho com até 2 unidades">
+        <ChartCard
+          title="Alertas de reposição"
+          subtitle="4 itens mais urgentes · detalhes em Estoque"
+        >
           <ul
             className={styles.replenishment}
             aria-label="Alertas de reposição por produto e tamanho"

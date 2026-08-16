@@ -91,8 +91,8 @@
 .replenishment {
   height: 100%;
   display: grid;
-  align-content: center;
-  gap: 7px;
+  align-content: start;
+  gap: 8px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -103,14 +103,15 @@
   grid-template-columns: 40px minmax(0, 1fr) auto;
   align-items: center;
   gap: 11px;
-  padding: 8px 10px;
+  min-height: 45px;
+  padding: 6px 10px;
   border: 1px solid rgba(255, 255, 255, 0.055);
   border-radius: 11px;
   background: linear-gradient(90deg, rgba(157, 10, 31, 0.12), rgba(255, 255, 255, 0.018));
 }
 .sizeBadge {
   width: 36px;
-  height: 31px;
+  height: 29px;
   display: grid;
   place-items: center;
   border: 1px solid rgba(236, 54, 75, 0.28);

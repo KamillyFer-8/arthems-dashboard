@@ -17,7 +17,7 @@ test("dashboard renderiza métricas calculadas e todos os gráficos", async () =
   expect(screen.getByLabelText("Resumo do estoque")).toHaveTextContent("13 un. · 6%");
   expect(screen.getByText(/Abril a agosto · total R\$ 3\.550,70/)).toBeInTheDocument();
   expect(screen.getByLabelText("Receita por mês")).toHaveTextContent("AgoR$ 1.157,30");
-  expect(await screen.findByLabelText("Alertas de reposição por produto e tamanho")).toHaveTextContent(
-    "Camiseta",
-  );
+  const alerts = await screen.findByLabelText("Alertas de reposição por produto e tamanho");
+  expect(alerts).toHaveTextContent("Camiseta");
+  expect(alerts.querySelectorAll("li")).toHaveLength(4);
 });
