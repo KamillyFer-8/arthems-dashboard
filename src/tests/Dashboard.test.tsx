@@ -11,4 +11,6 @@ test("dashboard renderiza métricas calculadas e todos os gráficos", async () =
   expect(await screen.findByText("R$ 3.550,70")).toBeInTheDocument();
   expect(screen.getAllByText("23")).toHaveLength(2);
   expect(screen.getByText("R$ 154,38")).toBeInTheDocument();
+  expect(screen.getByLabelText("Resumo do estoque")).toHaveTextContent("207 un. · 94%");
+  expect(screen.getByLabelText("Resumo do estoque")).toHaveTextContent("13 un. · 6%");
 });

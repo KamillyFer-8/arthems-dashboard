@@ -126,6 +126,7 @@ export function DashboardPage() {
   const charts = data?.charts;
   const orderCount = orders.length;
   const ticket = orderCount ? (charts?.revenue ?? 0) / orderCount : 0;
+  const stockTotal = charts?.stock.reduce((sum, item) => sum + item.value, 0) ?? 0;
   return (
     <section className={styles.page}>
       <header className={styles.welcome}>
@@ -269,46 +270,72 @@ export function DashboardPage() {
           </ResponsiveContainer>
         </ChartCard>
         <ChartCard title="Estoque" subtitle="Unidades disponíveis e com estoque baixo">
-          <ResponsiveContainer>
-            <PieChart>
-              <defs>
-                <linearGradient id="stockAvailable" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stopColor="#ff596b" />
-                  <stop offset="100%" stopColor="#8e0717" />
-                </linearGradient>
-                <linearGradient id="stockLow" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stopColor="#f0c56b" />
-                  <stop offset="100%" stopColor="#ad681d" />
-                </linearGradient>
-                <linearGradient id="stockOut" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stopColor="#776f75" />
-                  <stop offset="100%" stopColor="#302b30" />
-                </linearGradient>
-              </defs>
-              <Pie
-                data={charts?.stock ?? []}
-                dataKey="value"
-                nameKey="name"
-                innerRadius={54}
-                outerRadius={82}
-                paddingAngle={3}
-                stroke="rgba(255,255,255,.28)"
-                strokeWidth={1}
-              >
-                {["url(#stockAvailable)", "url(#stockLow)", "url(#stockOut)"].map((fill, index) => (
-                  <Cell
-                    key={fill}
-                    fill={fill}
-                    opacity={(charts?.stock[index]?.value ?? 0) === 0 ? 0.25 : 1}
+          <div className={styles.stockVisual}>
+            <div className={styles.stockDonut}>
+              <ResponsiveContainer>
+                <PieChart>
+                  <defs>
+                    <linearGradient id="stockAvailable" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stopColor="#ff596b" />
+                      <stop offset="100%" stopColor="#8e0717" />
+                    </linearGradient>
+                    <linearGradient id="stockLow" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stopColor="#f0c56b" />
+                      <stop offset="100%" stopColor="#ad681d" />
+                    </linearGradient>
+                    <linearGradient id="stockOut" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stopColor="#776f75" />
+                      <stop offset="100%" stopColor="#302b30" />
+                    </linearGradient>
+                  </defs>
+                  <Pie
+                    data={charts?.stock ?? []}
+                    dataKey="value"
+                    nameKey="name"
+                    innerRadius={54}
+                    outerRadius={82}
+                    paddingAngle={3}
+                    stroke="rgba(255,255,255,.28)"
+                    strokeWidth={1}
+                  >
+                    {["url(#stockAvailable)", "url(#stockLow)", "url(#stockOut)"].map(
+                      (fill, index) => (
+                        <Cell
+                          key={fill}
+                          fill={fill}
+                          opacity={(charts?.stock[index]?.value ?? 0) === 0 ? 0.25 : 1}
+                        />
+                      ),
+                    )}
+                  </Pie>
+                  <text x="50%" y="46%" textAnchor="middle" className={styles.stockTotal}>
+                    {stockTotal}
+                  </text>
+                  <text x="50%" y="57%" textAnchor="middle" className={styles.stockUnit}>
+                    unidades
+                  </text>
+                  <Tooltip
+                    contentStyle={chartTooltip}
+                    formatter={(value) => [`${value} unidades`, "Estoque"]}
                   />
-                ))}
-              </Pie>
-              <Tooltip
-                contentStyle={chartTooltip}
-                formatter={(value) => [`${value} unidades`, "Estoque"]}
-              />
-            </PieChart>
-          </ResponsiveContainer>
+                </PieChart>
+              </ResponsiveContainer>
+            </div>
+            <ul className={styles.stockLegend} aria-label="Resumo do estoque">
+              {(charts?.stock ?? []).map((item, index) => (
+                <li key={item.name}>
+                  <i data-tone={index} />
+                  <span>
+                    <strong>{item.name}</strong>
+                    <small>
+                      {item.value} un. ·{" "}
+                      {stockTotal ? Math.round((item.value / stockTotal) * 100) : 0}%
+                    </small>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </ChartCard>
         <ChartCard title="Vendas por categoria" subtitle="Participação real no faturamento">
           <ResponsiveContainer>
