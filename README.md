@@ -10,6 +10,58 @@ Dashboard administrativo moderno e responsivo para gerenciamento da operação d
 - Login demonstrativo: `admin@arthems.com`
 - Senha demonstrativa: `arthems123`
 
+## Prévia da interface
+
+### Dashboard
+
+![Dashboard administrativo da ARTHEMS](docs/screenshots/dashboard.png)
+
+### Login
+
+![Página de login da ARTHEMS](docs/screenshots/login.png)
+
+<details>
+<summary><strong>Produtos</strong></summary>
+
+![Gerenciamento de produtos da ARTHEMS](docs/screenshots/produtos.png)
+
+</details>
+
+<details>
+<summary><strong>Pedidos</strong></summary>
+
+![Gerenciamento de pedidos da ARTHEMS](docs/screenshots/pedidos.png)
+
+</details>
+
+<details>
+<summary><strong>Clientes</strong></summary>
+
+![Gerenciamento de clientes da ARTHEMS](docs/screenshots/clientes.png)
+
+</details>
+
+<details>
+<summary><strong>Estoque</strong></summary>
+
+![Gerenciamento de estoque da ARTHEMS](docs/screenshots/estoque.png)
+
+</details>
+
+<details>
+<summary><strong>Cupons</strong></summary>
+
+![Gerenciamento de cupons da ARTHEMS](docs/screenshots/cupons.png)
+
+</details>
+
+<details>
+<summary><strong>Planos</strong></summary>
+
+![Página de planos da ARTHEMS](docs/screenshots/planos.png)
+
+</details>
+
 ## Objetivos
 
 - Demonstrar domínio de React, TypeScript e arquitetura Front-End.
