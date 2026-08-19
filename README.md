@@ -353,6 +353,12 @@ O projeto está configurado para deploy como SPA na Vercel:
 - Adicionar testes end-to-end.
 - Incluir auditoria e exportação de relatórios.
 
+## Desenvolvimento assistido por IA
+
+O Arthems Dashboard foi desenvolvido por **Kamilly Araújo** com a assistência do **OpenAI Codex** como ferramenta de apoio à implementação, revisão e documentação.
+
+As decisões de produto e arquitetura, a análise do código, a validação dos resultados e a aprovação final das alterações foram realizadas pela autora, que permanece responsável pelo projeto e por sua evolução.
+
 ## Autora
 
 Desenvolvido por **Kamilly Araújo** como projeto de portfólio Front-End.
